@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eitri / Sign In / 390</title>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Manrope:wght@400;500;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#080808;--g00:#181818;--g01:#202020;--iron:#343434;--steel:#666666;--ash:#999999;--silver:#d4d4d4;--white:#f5f5f2;--ember:#4a0804;--forge-red:#a51d0b;--hot-red:#d63212;--orange:#f04a16;--hot-orange:#ff741c;--core:#fff1c2}
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;border-radius:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+body{background:var(--void);color:var(--silver);font:400 14px/21px "Manrope",sans-serif}
+.screen{position:relative;width:390px;min-height:844px;margin:0 auto;background:var(--void);overflow:hidden;padding:47px 20px 140px}
+.glow{position:absolute;top:-120px;left:50%;width:360px;height:360px;transform:translateX(-50%);background:rgba(240,74,22,.2);filter:blur(140px);border-radius:50%}
+.status-bar{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font:700 15px/20px "Manrope",sans-serif;color:var(--white)}
+.island{width:100px;height:28px;background:var(--g00);border-radius:18.5px}
+.home-indicator{position:absolute;bottom:8px;left:50%;width:134px;height:5px;background:var(--white);border-radius:3px;transform:translateX(-50%)}
+.top{position:relative;display:flex;align-items:center;height:56px}
+.logo{font:800 20px/24px "Manrope",sans-serif;letter-spacing:.08em;color:var(--white)}
+.idx{position:relative;margin-top:40px;font:500 12px/16px "Roboto Mono",monospace;text-transform:uppercase;color:var(--orange)}
+h1{position:relative;margin-top:12px;font:400 32px/36px "Climate Crisis",sans-serif;text-transform:uppercase;color:var(--white)}
+h1 span{color:var(--hot-orange)}
+.lead{position:relative;margin-top:12px;font:400 15px/22px "Manrope",sans-serif;color:var(--silver)}
+form{position:relative;margin-top:28px;display:flex;flex-direction:column;gap:16px;background:var(--g00);padding:20px;border:1px solid var(--iron)}
+label{display:block;font:500 14px/20px "Manrope",sans-serif;color:var(--white);margin-bottom:6px}
+input[type=email],input[type=password]{width:100%;height:48px;background:var(--iron);border:1px solid var(--iron);color:var(--white);padding:0 14px;font:400 16px/22px "Manrope",sans-serif;outline:none}
+input::placeholder{color:var(--steel)}
+input:hover{border-color:var(--steel)}
+input:focus{border:2px solid var(--orange);padding:0 13px}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.check{display:flex;align-items:center;gap:10px;font:400 14px/20px "Manrope",sans-serif;color:var(--silver)}
+.check input{appearance:none;width:22px;height:22px;border:2px solid var(--steel);background:transparent}
+.check input:checked{background:var(--orange);border-color:var(--orange)}
+.link{color:var(--orange);font:500 14px/20px "Manrope",sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.link:hover{color:var(--hot-orange)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;font:700 16px/20px "Manrope",sans-serif;cursor:pointer;transition:background 300ms cubic-bezier(0,0,.2,1)}
+.btn:focus-visible{outline:2px solid var(--core);outline-offset:2px}
+.btn--primary{background:var(--orange);color:var(--white)}
+.btn--primary:hover{background:var(--hot-orange)}
+.btn--primary:active{background:var(--hot-red)}
+.btn--primary svg{width:20px;height:20px;stroke:var(--core);fill:none;stroke-width:2}
+.btn--outline{background:transparent;color:var(--silver);box-shadow:inset 0 0 0 1px var(--steel)}
+.btn--outline:hover{background:var(--g01);box-shadow:inset 0 0 0 1px var(--forge-red)}
+.btn--outline:active{background:var(--g00)}
+.or{display:flex;align-items:center;gap:12px;font:400 12px/16px "Roboto Mono",monospace;text-transform:uppercase;color:var(--ash)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--iron)}
+.alt{position:relative;margin-top:20px;text-align:center;color:var(--ash)}
+nav{position:absolute;left:0;right:0;bottom:0;height:85px;background:var(--g00);border-top:1px solid var(--iron);display:flex;padding:6px 8px 22px}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 12px/16px "Manrope",sans-serif;color:var(--ash);text-decoration:none;min-height:44px}
+nav a.active{color:var(--orange)}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5}
+nav a:active{color:var(--steel)}
+</style></head><body>
+<main class="screen">
+  <div class="glow"></div>
+  <div class="status-bar"><span>9:41</span><span class="island" data-system="pill"></span><span>100%</span></div>
+  <header class="top"><span class="logo">EITRI</span></header>
+  <p class="idx">01 / Sign in</p>
+  <h1>Back to the <span>bench_</span></h1>
+  <p class="lead">Pick up your project where you left off. Progress is saved automatically.</p>
+  <form onsubmit="return false">
+    <div><label for="e">Email</label><input id="e" type="email" placeholder="you@email.com"></div>
+    <div><label for="p">Password</label><input id="p" type="password" placeholder="Your password"></div>
+    <div class="row"><label class="check" style="margin:0"><input type="checkbox"> Remember me</label><a class="link" href="#">Forgot password?</a></div>
+    <button class="btn btn--primary">Enter your workspace <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+    <div class="or">or</div>
+    <button class="btn btn--outline">Continue with Google</button>
+    <button class="btn btn--outline">Continue with Apple</button>
+  </form>
+  <p class="alt">New here? <a class="link" href="#">Create account</a></p>
+  <nav>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg>Portfolio</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M14 6l4 4-9 9H5v-4zM13 7l4 4"/></svg>Workspace</a>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Career</a>
+    <a href="#" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20c1-4 13-4 14 0"/></svg>Sign In</a>
+  </nav>
+  <div class="home-indicator" data-system="pill"></div>
+</main>
+</body></html>

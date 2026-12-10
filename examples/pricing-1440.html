@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eitri / Offer / 1440</title>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Manrope:wght@400;500;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#080808;--g00:#181818;--g01:#202020;--iron:#343434;--steel:#666666;--ash:#999999;--silver:#d4d4d4;--white:#f5f5f2;--forge-red:#a51d0b;--hot-red:#d63212;--orange:#f04a16;--hot-orange:#ff741c;--incand:#ff9d2e;--core:#fff1c2}
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;border-radius:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+body{background:var(--void);color:var(--silver);font:400 16px/24px "Manrope",sans-serif}
+.page{width:1440px;margin:0 auto;padding:0 80px 108px}
+header{display:flex;justify-content:space-between;align-items:center;height:88px}
+.logo{font:800 24px/28px "Manrope",sans-serif;letter-spacing:.08em;color:var(--white)}
+header nav{display:flex;gap:32px;align-items:center}
+header nav a{font:500 15px/20px "Manrope",sans-serif;color:var(--ash);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:color 200ms cubic-bezier(0,0,.2,1)}
+header nav a:hover{color:var(--white)}
+header nav a:active{color:var(--steel)}
+.hero{text-align:center;padding:72px 0 56px}
+.idx{font:500 14px/20px "Roboto Mono",monospace;text-transform:uppercase;color:var(--orange)}
+h1{margin-top:16px;font:800 40px/48px "Manrope",sans-serif;text-transform:uppercase;color:var(--white)}
+h1 em{display:block;margin-top:8px;font:400 72px/88px "Climate Crisis",sans-serif;font-style:normal;color:var(--orange)}
+.sub{margin:16px auto 0;max-width:560px;color:var(--silver)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.card{display:flex;flex-direction:column;background:var(--g00);padding:32px;border:1px solid var(--iron);transition:background 300ms cubic-bezier(0,0,.2,1)}
+.card:hover{background:var(--g01)}
+.card--featured{background:var(--g01);border:2px solid var(--forge-red);padding:31px}
+.plan{font:800 24px/28px "Manrope",sans-serif;text-transform:uppercase;color:var(--white)}
+.plan--cc{font:400 32px/38px "Climate Crisis",sans-serif;color:var(--orange)}
+.badge{align-self:flex-start;margin-bottom:12px;padding:4px 10px;font:500 12px/16px "Roboto Mono",monospace;text-transform:uppercase;background:var(--silver);color:var(--orange)}
+.price{margin-top:16px;font:800 40px/48px "Manrope",sans-serif;color:var(--orange)}
+.price small{font:500 16px/24px "Manrope",sans-serif;color:var(--ash)}
+.price--hot{color:var(--hot-orange)}
+.desc{margin-top:8px;color:var(--ash)}
+.also{margin-top:24px;font:500 12px/16px "Roboto Mono",monospace;text-transform:uppercase;color:var(--ash)}
+ul{list-style:none;margin:16px 0 32px;padding:0;display:flex;flex-direction:column;gap:12px;flex:1}
+li{display:flex;gap:12px;color:var(--silver)}
+li svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--orange);fill:none;stroke-width:2}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;font:700 16px/20px "Manrope",sans-serif;color:var(--white);cursor:pointer;transition:background 300ms cubic-bezier(0,0,.2,1)}
+.btn:focus-visible{outline:2px solid var(--core);outline-offset:2px}
+.btn svg{width:20px;height:20px;stroke:var(--core);fill:none;stroke-width:2}
+.btn--starter{background:var(--ash);color:var(--iron)}
+.btn--starter:hover{background:var(--silver)}
+.btn--starter:active{background:var(--steel)}
+.btn--pro{background:var(--hot-red)}
+.btn--pro:hover{background:var(--orange)}
+.btn--pro:active{background:var(--forge-red)}
+.btn--plus{background:var(--hot-orange)}
+.btn--plus:hover{background:var(--incand)}
+.btn--plus:active{background:var(--orange)}
+:root{--iron:#343434}
+</style></head><body>
+<div class="page">
+  <header><span class="logo">EITRI</span>
+    <nav><a href="#">Portfolio</a><a href="#">Workspace</a><a href="#">Career</a></nav></header>
+  <section class="hero">
+    <p class="idx">05 / Your offer</p>
+    <h1>Your next step is <em>real work.</em></h1>
+    <p class="sub">Pick a plan. Start a brief today. Pause anytime, progress is saved automatically.</p>
+  </section>
+  <section class="grid">
+    <article class="card">
+      <h2 class="plan">Starter</h2>
+      <p class="price">$0 <small>/ month</small></p>
+      <p class="desc">Try real briefs on your own.</p>
+      <p class="also">Includes:</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>3 starter projects</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Task checklists</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Public portfolio page</li>
+      </ul>
+      <button class="btn btn--starter">Start free</button>
+    </article>
+    <article class="card card--featured">
+      <span class="badge">Most picked</span>
+      <h2 class="plan plan--cc">Pro</h2>
+      <p class="price">$17 <small>/ month</small></p>
+      <p class="desc">Work with feedback from mentors.</p>
+      <p class="also">Everything in Starter, plus:</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>All real-work projects</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Mentor review on every task</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Skill evidence reports</li>
+      </ul>
+      <button class="btn btn--pro">Choose Pro <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+    </article>
+    <article class="card">
+      <h2 class="plan plan--cc">Pro+</h2>
+      <p class="price price--hot">$39 <small>/ month</small></p>
+      <p class="desc">Go from portfolio to interview.</p>
+      <p class="also">Everything in Pro, plus:</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>1:1 career sessions</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Interview practice</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Priority mentor queue</li>
+      </ul>
+      <button class="btn btn--plus">Choose Pro+ <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+    </article>
+  </section>
+</div>
+</body></html>

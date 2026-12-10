@@ -106,6 +106,13 @@
   }
 }
 
+/* Base reset: removes browser-default colors, radii and fonts (required) */
+:root { color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+svg { fill: none; stroke: currentColor; }
+
 /* Base */
 body { background: var(--color-bg); color: var(--color-text-body); font: 400 var(--fs-body)/var(--lh-body) var(--font-ui); }
 .eitri-hero { font: 800 var(--fs-hero)/var(--lh-hero) var(--font-ui); letter-spacing: -0.03em; text-transform: uppercase; color: var(--color-text); }

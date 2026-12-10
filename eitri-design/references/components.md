@@ -81,3 +81,14 @@ All cards: square, Graphite 00 (or Graphite 01 when emphasized/hovered), no shad
 ## Icons
 
 Line icons from the Eitri set, 1.5–3px strokes: check, arrow-up-right, arrow-left, code, chart, ai-brain, product-design, apple, google, close, account, person, mail, selected, download, book, wrench, location, pro-plus, upload, target, briefcase, home. Recolor with tokens only (Ash inactive, Forge Orange active/accent, Silver neutral, Core Glow on orange buttons). Never stretch icons; scale proportionally inside square boxes.
+
+## Additional Figma components (desktop set and overlays)
+
+- **CTA**: large primary button (desktop height 72, Button Giant 18/24), trailing ↗ in Core Glow. States as Button.
+- **Continue with (Google / Apple)**: Outline-style full-width button (Steel border, Silver label, brand glyph from the icon set in Silver), 48 (M) / 56 (T).
+- **Action sheet - Sign in**: mobile bottom sheet (Graphite 00, Iron top edge, scrim `rgba(0,0,0,.5)`) with Continue with Google, Continue with Apple and a Close icon button (exact contents inferred from the component name; confirm in Figma).
+- **Cookie banner** (desktop 420px card bottom-right) and **Cookie sheet** (mobile/tablet) are the same content at different sizes; see Overlays.
+- **Resource card / Work card**: Graphite 00, mono category label, title, tags; hover Graphite 01. Resource cards add a download or open arrow icon button.
+- **Task step**: numbered row in project build; badge ring in heat color by status (done = Forge Orange filled check, current = 2px Forge Orange, upcoming = Iron).
+- **Checklist item**: square checkbox + Body label; checked = Forge Orange box with check, label Ash.
+- **Toggle / Checkbox**: see `states.md` for per-state colors.
