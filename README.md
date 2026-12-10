@@ -79,6 +79,9 @@ eitri-design/
 ├── SKILL.md                         # Core rules, workflow, and checklist
 ├── scripts/verify.cjs               # Token/font/radius checker for generated HTML
 ├── references/
+│   ├── quality-bar.md               # Fit the project, screen recipes, AI-slop ban list, the gate
+│   ├── mobile.md                    # App shell, safe areas, thumb zone, sheets, forms
+│   ├── use-cases.md                 # Applying the look to other effort-driven products
 │   ├── tokens.md                    # Colors, gradient, type, spacing, radius, effects, motion
 │   ├── components.md                # Component anatomy and variants
 │   ├── states.md                    # State matrix as it exists in Figma, plus proposed extensions
@@ -88,8 +91,11 @@ eitri-design/
 │   ├── arrows.md                    # Drawing flow arrows: cloned FigJam connector or plain vectors
 │   └── figma-source.md              # Styles and components in the Eitri Figma file
 └── assets/
-    ├── tokens.json                  # Design tokens
-    └── tokens.css                   # CSS custom properties and base classes
+    ├── tokens.json                  # Design tokens (source of truth)
+    ├── tokens.css                   # CSS custom properties and base classes
+    ├── code/                        # components.css and a live gallery
+    ├── icons/                       # SVG line icons, sprite, icons.json
+    └── figma/                       # Bootstrap scripts 01-04 for use_figma
 
 eitri-product-brainstorm/
 ├── SKILL.md                         # Idea → brief → FigJam flowchart

@@ -1,0 +1,133 @@
+/* Eitri components. Load after ../tokens.css. Every color is a token role, so data-theme="ember|spark|forge-aa" restyles everything.
+   Square geometry everywhere; only avatars, dots and toggle knobs are round. */
+
+/* Text roles */
+.eitri-index { font: 500 var(--fs-mono)/1.4 var(--font-mono); text-transform: uppercase; color: var(--color-accent); }
+.eitri-mono { font: 400 var(--fs-mono)/1.4 var(--font-mono); text-transform: uppercase; color: var(--color-text-muted); }
+.eitri-title { font: 700 var(--fs-title)/var(--lh-title) var(--font-ui); color: var(--color-text); margin: 0; }
+.eitri-lead { font: 400 var(--fs-lead)/var(--lh-lead) var(--font-ui); color: var(--color-text-body); margin: 0; }
+.eitri-body { font: 400 var(--fs-body)/var(--lh-body) var(--font-ui); color: var(--color-text-body); margin: 0; }
+.eitri-link { font: 500 var(--fs-label)/1.4 var(--font-ui); color: var(--color-accent); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-4); min-height: var(--tap); }
+.eitri-link:hover { color: var(--color-accent-hover); }
+.eitri-icon { width: 24px; height: 24px; flex: none; }
+.eitri-icon--20 { width: 20px; height: 20px; }
+.eitri-icon--16 { width: 16px; height: 16px; }
+
+/* Section header */
+.eitri-section-header { display: grid; gap: var(--space-12); max-width: 960px; margin-bottom: var(--space-32); }
+
+/* Buttons (base .eitri-btn lives in tokens.css) */
+.eitri-btn--primary .eitri-icon { color: var(--color-on-primary-icon); }
+.eitri-btn--secondary { background: var(--color-secondary); color: var(--color-on-secondary); }
+.eitri-btn--secondary:hover { background: var(--color-secondary-hover); }
+.eitri-btn--secondary:active { background: var(--color-secondary-pressed); }
+.eitri-btn--block { width: 100%; }
+.eitri-btn--lg { min-height: 56px; padding: 0 var(--space-32); }
+.eitri-icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; background: transparent; border: 0; border-radius: var(--radius); color: var(--color-text-body); cursor: pointer; transition: background var(--duration-fast) var(--ease); }
+.eitri-icon-btn:hover { background: var(--color-surface-muted); }
+.eitri-icon-btn:active { background: var(--color-surface); }
+
+/* Tags & badges */
+.eitri-tag { display: inline-flex; align-items: center; padding: var(--space-4) var(--space-10); font: 400 var(--fs-mono)/1.4 var(--font-mono); text-transform: uppercase; border-radius: var(--radius); }
+.eitri-tag--theory { color: var(--color-text-muted); box-shadow: inset 0 0 0 1px var(--color-border); }
+.eitri-tag--practice { color: var(--color-accent); background: var(--eitri-silver); }
+.eitri-tag--practice:hover { background: var(--eitri-white); color: var(--color-accent-hover); box-shadow: inset 0 0 0 2px var(--color-accent); }
+.eitri-tag--topic { color: var(--eitri-white); background: var(--color-emphasis); }
+.eitri-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 var(--space-6); font: 500 12px/1 var(--font-mono); background: var(--color-primary); color: var(--color-on-primary); border-radius: var(--radius); }
+.eitri-badge--label { background: var(--eitri-silver); color: var(--color-accent); }
+.eitri-badge--plan { background: var(--color-surface-raised); color: var(--color-accent-hover); box-shadow: inset 0 0 0 1px var(--color-emphasis); height: 24px; }
+.eitri-dot { width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--color-accent); flex: none; }
+
+/* Form controls */
+.eitri-field { display: grid; gap: var(--space-8); }
+.eitri-field label { font: 500 var(--fs-label)/1.4 var(--font-ui); color: var(--color-text); }
+.eitri-field input { min-height: var(--tap); padding: 0 var(--space-16); background: var(--color-surface-muted); border: 0; border-radius: var(--radius); color: var(--color-text); font: 400 max(16px, var(--fs-body))/1.4 var(--font-ui); outline: none; }
+.eitri-field input::placeholder { color: var(--color-text-placeholder); }
+.eitri-field input:focus { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.eitri-field--error input { box-shadow: inset 0 0 0 2px var(--state-error-border); }
+.eitri-field__help { font: 500 12px/1.4 var(--font-ui); color: var(--color-text-muted); display: flex; gap: var(--space-6); align-items: center; }
+.eitri-field--error .eitri-field__help { color: var(--state-error); }
+.eitri-check { appearance: none; width: 22px; height: 22px; margin: 0; border-radius: var(--radius); box-shadow: inset 0 0 0 2px var(--color-border-strong); display: inline-grid; place-items: center; cursor: pointer; }
+.eitri-check:checked { background: var(--color-primary); box-shadow: none; }
+.eitri-check:checked::after { content: ""; width: 10px; height: 5px; border: solid var(--color-on-primary); border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+.eitri-toggle { appearance: none; width: 40px; height: 22px; margin: 0; background: var(--color-surface-muted); border-radius: var(--radius); position: relative; cursor: pointer; transition: background var(--duration-fast) var(--ease); }
+.eitri-toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: var(--radius-round); background: var(--eitri-white); transition: transform var(--duration-fast) var(--ease); }
+.eitri-toggle:checked { background: var(--color-primary); }
+.eitri-toggle:checked::after { transform: translateX(18px); }
+.eitri-row { display: flex; align-items: center; gap: var(--space-16); min-height: var(--tap); padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border); color: var(--color-text); font: 500 var(--fs-label)/1.4 var(--font-ui); }
+.eitri-row > :first-child { flex: 1; }
+.eitri-option { display: flex; align-items: center; gap: var(--space-16); min-height: 64px; padding: var(--space-16) var(--space-20); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); cursor: pointer; }
+.eitri-option:hover { background: var(--color-surface-raised); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+.eitri-option:has(input:checked) { background: var(--color-surface-raised); box-shadow: inset 0 0 0 2px var(--color-accent); }
+.eitri-option > div { flex: 1; display: grid; gap: var(--space-4); }
+.eitri-stepper { display: inline-flex; align-items: stretch; box-shadow: inset 0 0 0 1px var(--color-border); }
+.eitri-stepper button { width: 44px; height: 44px; border: 0; background: var(--color-surface-raised); color: var(--color-text-body); display: grid; place-items: center; cursor: pointer; }
+.eitri-stepper button:active { background: var(--color-surface-muted); }
+.eitri-stepper output { min-width: 64px; display: grid; place-items: center; font: 700 var(--fs-title)/1 var(--font-ui); color: var(--color-text); }
+
+/* Navigation */
+.eitri-tabs { display: flex; gap: var(--space-24); border-bottom: 1px solid var(--color-border); overflow-x: auto; scrollbar-width: none; }
+.eitri-tab { display: inline-flex; align-items: center; gap: var(--space-6); min-height: 44px; padding: 0 var(--space-4); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--color-text-muted); font: 500 var(--fs-label)/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
+.eitri-tab:hover { color: var(--color-text); }
+.eitri-tab[aria-selected="true"] { color: var(--color-text); border-bottom-color: var(--color-accent); }
+.eitri-tab small { font: 400 var(--fs-mono)/1 var(--font-mono); color: var(--color-text-muted); }
+.eitri-tab[aria-selected="true"] small { color: var(--color-accent); }
+.eitri-bottom-nav { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: var(--space-6) var(--space-8) 22px; background: var(--color-surface); border-top: 1px solid var(--color-border); }
+.eitri-bottom-nav a { display: grid; justify-items: center; gap: var(--space-4); min-height: 56px; align-content: center; color: var(--color-text-muted); font: 500 12px/1 var(--font-ui); text-decoration: none; }
+.eitri-bottom-nav a[aria-current="page"] { color: var(--color-accent); }
+.eitri-progress { height: 4px; background: var(--color-surface-muted); }
+.eitri-progress > span { display: block; height: 100%; background: var(--color-primary); }
+.eitri-progress--heat > span { background: var(--eitri-gradient); background-size: var(--progress-track, 100vw) 100%; }
+
+/* Cards & content */
+.eitri-card { display: grid; gap: var(--space-16); align-content: start; padding: var(--card-pad); background: var(--color-surface); }
+.eitri-card:hover { background: var(--color-surface-raised); }
+.eitri-card--featured { background: var(--color-surface-raised); box-shadow: inset 0 0 0 2px var(--color-emphasis); }
+.eitri-card__media { aspect-ratio: 16 / 9; background: var(--color-surface-muted); object-fit: cover; width: 100%; }
+.eitri-grid { display: grid; gap: var(--card-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.eitri-list { display: grid; gap: var(--space-8); }
+.eitri-item { display: flex; gap: var(--space-16); padding: var(--space-16) var(--space-20); background: var(--color-surface); text-decoration: none; }
+.eitri-item:hover { background: var(--color-surface-raised); }
+.eitri-item:active { background: var(--color-bg); }
+.eitri-item--highlight { box-shadow: inset 2px 0 0 var(--color-accent); }
+.eitri-item__icon { width: 40px; height: 40px; flex: none; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text-muted); }
+.eitri-item--highlight .eitri-item__icon { color: var(--color-accent); }
+.eitri-item__body { flex: 1; display: grid; gap: var(--space-4); min-width: 0; }
+.eitri-item__meta { display: flex; align-items: center; gap: var(--space-8); }
+.eitri-item__meta > :first-child { flex: 1; }
+.eitri-item--highlight .eitri-item__meta > :first-child { color: var(--color-accent); }
+.eitri-stat { display: grid; gap: var(--space-8); padding: var(--card-pad); background: var(--color-surface); }
+.eitri-stat__value { font: 400 var(--fs-display-m)/1 var(--font-display); color: var(--color-text); }
+.eitri-stat__delta { font: 400 var(--fs-mono)/1.4 var(--font-mono); color: var(--color-accent); text-transform: uppercase; }
+.eitri-heat { display: grid; gap: var(--space-8); }
+.eitri-heat__bar { display: flex; gap: var(--space-4); }
+.eitri-heat__bar i { width: 32px; height: 8px; background: var(--color-surface-muted); }
+.eitri-heat__bar i.on:nth-child(1) { background: var(--heat-1); }
+.eitri-heat__bar i.on:nth-child(2) { background: var(--heat-2); }
+.eitri-heat__bar i.on:nth-child(3) { background: var(--heat-3); }
+.eitri-heat__bar i.on:nth-child(4) { background: var(--heat-4); }
+.eitri-heat__bar i.on:nth-child(5) { background: var(--heat-5); }
+.eitri-avatar { width: 44px; height: 44px; border-radius: var(--radius-round); display: inline-grid; place-items: center; background: var(--color-surface-raised); box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text-body); font: 500 14px/1 var(--font-ui); overflow: hidden; }
+.eitri-avatar--active { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.eitri-avatar--lg { width: 72px; height: 72px; font-size: 20px; }
+.eitri-mentor { display: grid; gap: var(--space-16); padding: var(--card-pad); background: var(--color-accent-surface); box-shadow: inset 0 0 0 1px var(--color-emphasis); }
+
+/* Feedback */
+.eitri-toast { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-4) var(--space-12) var(--space-16); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text); font: 500 var(--fs-label)/1.4 var(--font-ui); max-width: 420px; }
+.eitri-toast > div { flex: 1; display: grid; gap: 2px; }
+.eitri-toast .eitri-mono { color: var(--toast-accent, var(--state-info)); }
+.eitri-toast > .eitri-icon { color: var(--toast-accent, var(--state-info)); }
+.eitri-toast--success { --toast-accent: var(--state-success); }
+.eitri-toast--warning { --toast-accent: var(--state-warning); box-shadow: inset 0 0 0 1px var(--state-warning); }
+.eitri-toast--error { --toast-accent: var(--state-error); background: var(--state-error-surface); box-shadow: inset 0 0 0 1px var(--state-error-border); }
+.eitri-empty { display: grid; justify-items: center; text-align: center; gap: var(--space-16); padding: var(--space-56) var(--space-24); background: var(--color-surface); }
+.eitri-empty__icon { width: 56px; height: 56px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text-muted); }
+.eitri-scrim { position: fixed; inset: 0; background: rgb(8 8 8 / 0.5); display: grid; place-items: center; }
+.eitri-dialog { width: min(480px, 100%); display: grid; gap: var(--space-12); padding: var(--space-24); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+.eitri-dialog__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); padding-top: var(--space-12); }
+@media (max-width: 767px) {
+  .eitri-scrim { place-items: end stretch; }
+  .eitri-dialog { width: 100%; box-shadow: inset 0 1px 0 var(--color-border); padding-bottom: var(--space-40); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

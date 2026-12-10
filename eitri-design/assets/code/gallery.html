@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="forge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eitri Component Gallery</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  body { margin: 0; }
+  .page { max-width: 1280px; margin: 0 auto; padding: var(--space-40) var(--page-pad) 120px; display: grid; gap: var(--section-gap); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-12); align-items: center; }
+  .cols { display: grid; gap: var(--card-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+  .themes { position: sticky; top: 0; z-index: 2; background: var(--color-bg); border-bottom: 1px solid var(--color-border); padding: 0 var(--page-pad); }
+  .phone { max-width: 390px; background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .phone .inner { padding: var(--space-20); display: grid; gap: var(--space-20); }
+</style>
+</head>
+<body>
+<!-- @icons:start --><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 17L17 7M8 7h9v9"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M9.5 6l6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12.5l5 5 10-11"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><path d="M14 4.5h4v5h-4zM8 14.5h4v5H8z"/></symbol><symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 11.25h1.5v1.5H5zM11.25 11.25h1.5v1.5h-1.5zM17.5 11.25H19v1.5h-1.5z"/></symbol><symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 6h16M7 12h10M10 18h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M5.5 10.5h13v10h-13zM8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></symbol><symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 20h4L19.5 8.5l-4-4L4 16zM13.5 6.5l4 4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 6.5h16M9 6.5v-3h6v3M6.5 6.5l1 14h9l1-14M10.5 10.5v6M13.5 10.5v6"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v1"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 9.5v5M12 16.5v1.5"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 4.5v15l12-7.5z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.3-5.3 3.6-7.8.5 1.6 1.4 2.6 2.4 3.1C11.8 6.6 13 4.4 14.8 3c.2 3 1.4 4.6 2.5 6.2 1 1.4 1.7 3 1.7 5 0 3.8-3 6.8-7 6.8z"/></symbol><symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 3.5v17h17M7.5 15l4-4 3 3 6-6"/></symbol><symbol id="i-ai-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 7h10v10H7zM10 10h4v4h-4zM9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5"/></symbol><symbol id="i-product-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3.5l6 7-6 10-6-10z"/><path d="M12 3.5v8"/><circle cx="12" cy="13" r="1.5"/></symbol><symbol id="i-account" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="10" r="3"/><path d="M6.3 18.4c1.5-1.9 3.5-2.9 5.7-2.9s4.2 1 5.7 2.9"/></symbol><symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/></symbol><symbol id="i-selected" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 4h16v16H4z"/><path d="M8 12.5l3 3 5.5-6.5"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/></symbol><symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 16V5M7 9.5l5-5 5 5M4.5 20h15"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 4.5h6.5c.8 0 1.5.7 1.5 1.5 0-.8.7-1.5 1.5-1.5H20v15h-6.5c-.8 0-1.5.7-1.5 1.5 0-.8-.7-1.5-1.5-1.5H4zM12 6v15"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-pro-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="12" r="5.25"/><circle cx="12" cy="12" r="1.5"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 7.5h18v12.5H3zM8.5 7.5v-3h7v3M3 13h18"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 10.5L12 3.5l8.5 7v10h-6v-6h-5v6h-6z"/></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 9v6M6.5 6.5v11M17.5 6.5v11M20.5 9v6M6.5 12h11"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><path d="M7.5 4h9v6a4.5 4.5 0 0 1-9 0zM12 14.5V18M8.5 20.5h7M7.5 6H4v2.5a3 3 0 0 0 3.5 3M16.5 6H20v2.5a3 3 0 0 1-3.5 3"/></symbol></svg><!-- @icons:end -->
+<nav class="themes" aria-label="Theme">
+  <div class="eitri-tabs" role="tablist">
+    <button class="eitri-tab" role="tab" aria-selected="true" data-set="forge">Forge <small>DEFAULT</small></button>
+    <button class="eitri-tab" role="tab" aria-selected="false" data-set="ember">Ember <small>INTENSE</small></button>
+    <button class="eitri-tab" role="tab" aria-selected="false" data-set="spark">Spark <small>BRIGHT</small></button>
+    <button class="eitri-tab" role="tab" aria-selected="false" data-set="forge-aa">Forge AA <small>ACCESSIBLE</small></button>
+  </div>
+</nav>
+
+<main class="page">
+  <header class="eitri-section-header">
+    <span class="eitri-index">00 / GALLERY</span>
+    <h1 class="eitri-hero" style="margin:0">Forge it.</h1>
+    <p class="eitri-lead">Every Eitri component in one page. Switch the theme above: every color is a role, so the whole system follows.</p>
+  </header>
+
+  <section>
+    <div class="eitri-section-header"><span class="eitri-index">01 / ACTIONS</span><h2 class="eitri-h2" style="margin:0">Buttons</h2></div>
+    <div class="row">
+      <button class="eitri-btn eitri-btn--primary">Start building <svg class="eitri-icon eitri-icon--20"><use href="#i-arrow-up-right"/></svg></button>
+      <button class="eitri-btn eitri-btn--secondary">Explore projects</button>
+      <button class="eitri-btn eitri-btn--outline">Save draft</button>
+      <button class="eitri-btn" disabled>Continue</button>
+      <button class="eitri-icon-btn" aria-label="Back"><svg class="eitri-icon"><use href="#i-arrow-left"/></svg></button>
+      <a class="eitri-link" href="#">Open review <svg class="eitri-icon eitri-icon--16"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+    <div class="row" style="margin-top:var(--space-16)">
+      <span class="eitri-tag eitri-tag--theory">Theory</span><span class="eitri-tag eitri-tag--practice">Practice</span><span class="eitri-tag eitri-tag--topic">SQL</span>
+      <span class="eitri-badge">3</span><span class="eitri-badge eitri-badge--label">NEW</span><span class="eitri-badge eitri-badge--plan">PRO+</span><span class="eitri-dot"></span>
+      <span class="eitri-avatar">JD</span><span class="eitri-avatar eitri-avatar--active">PN</span>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <div class="eitri-section-header"><span class="eitri-index">02 / INPUTS</span><h2 class="eitri-h2" style="margin:0">Forms</h2></div>
+      <div style="display:grid;gap:var(--space-20)">
+        <div class="eitri-field"><label for="e">Email</label><input id="e" placeholder="you@example.com"><span class="eitri-field__help">We never share it.</span></div>
+        <div class="eitri-field eitri-field--error"><label for="p">Password</label><input id="p" type="password" value="1234"><span class="eitri-field__help"><svg class="eitri-icon eitri-icon--16"><use href="#i-alert"/></svg>Use at least 8 characters.</span></div>
+        <label class="eitri-option"><div><span class="eitri-title">I've studied, but never shipped</span><span class="eitri-body" style="color:var(--color-text-muted)">Courses done, no real projects yet.</span></div><input type="radio" name="o" class="eitri-check" checked></label>
+        <label class="eitri-option"><div><span class="eitri-title">I ship at work already</span><span class="eitri-body" style="color:var(--color-text-muted)">I want harder, real-world briefs.</span></div><input type="radio" name="o" class="eitri-check"></label>
+      </div>
+    </div>
+    <div>
+      <div class="eitri-section-header"><span class="eitri-index">03 / SETTINGS</span><h2 class="eitri-h2" style="margin:0">Controls</h2></div>
+      <div class="eitri-card">
+        <span class="eitri-index">NOTIFY ME ABOUT</span>
+        <div>
+          <label class="eitri-row"><span>Mentor feedback</span><input type="checkbox" class="eitri-toggle" checked></label>
+          <label class="eitri-row"><span>Task deadlines</span><input type="checkbox" class="eitri-toggle" checked></label>
+          <label class="eitri-row"><span>Weekly digest</span><input type="checkbox" class="eitri-toggle"></label>
+        </div>
+        <div class="row"><span class="eitri-mono">GUESTS</span><div class="eitri-stepper"><button aria-label="Decrease"><svg class="eitri-icon eitri-icon--20"><use href="#i-minus"/></svg></button><output>2</output><button aria-label="Increase"><svg class="eitri-icon eitri-icon--20"><use href="#i-plus"/></svg></button></div></div>
+        <div class="eitri-progress" style="width:100%"><span style="width:60%"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eitri-section-header"><span class="eitri-index">04 / CONTENT</span><h2 class="eitri-h2" style="margin:0">Cards &amp; stats</h2></div>
+    <div class="eitri-grid">
+      <article class="eitri-card"><svg class="eitri-icon" style="color:var(--color-accent)"><use href="#i-chart"/></svg><span class="eitri-index">DATA &amp; ANALYTICS</span><h3 class="eitri-title">Build a churn dashboard</h3><p class="eitri-body">A real brief from a subscription app. Find who leaves and why.</p><span class="eitri-mono">SQL · PYTHON · 12 H</span><button class="eitri-btn eitri-btn--secondary eitri-btn--block">Explore projects</button></article>
+      <article class="eitri-card eitri-card--featured"><svg class="eitri-icon" style="color:var(--color-accent)"><use href="#i-dumbbell"/></svg><span class="eitri-index">STRENGTH · 8 WEEKS</span><h3 class="eitri-title">Base Builder</h3><p class="eitri-body">Four sessions a week. Squat, press, pull, carry. Coach-reviewed form.</p><span class="eitri-mono">LEVEL 2 · INTERMEDIATE</span><button class="eitri-btn eitri-btn--primary eitri-btn--block">Start program <svg class="eitri-icon eitri-icon--20"><use href="#i-arrow-up-right"/></svg></button></article>
+      <div style="display:grid;gap:var(--card-gap)">
+        <div class="eitri-stat"><span class="eitri-stat__value">08</span><span class="eitri-mono">TASKS COMPLETED</span><span class="eitri-stat__delta">+2 THIS WEEK</span></div>
+        <div class="eitri-stat"><div class="eitri-heat"><div class="eitri-heat__bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="eitri-mono">LEVEL 3 · HARD</span></div></div>
+      </div>
+      <div class="eitri-mentor"><span class="eitri-index" style="color:var(--color-accent-hover)">LATEST MENTOR FEEDBACK</span><span class="eitri-stat__value">4.5 / 5</span><p class="eitri-body">"Clear story and solid queries. Tighten the cohort definitions and this is portfolio-ready."</p><span class="eitri-mono">PRIYA NAIR · SENIOR DATA ANALYST</span></div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <div class="eitri-section-header"><span class="eitri-index">05 / FEED</span><h2 class="eitri-h2" style="margin:0">List items</h2></div>
+      <div class="eitri-tabs" role="tablist" style="margin-bottom:var(--space-24)"><button class="eitri-tab" aria-selected="true">All <small>06</small></button><button class="eitri-tab" aria-selected="false">Mentor <small>01</small></button><button class="eitri-tab" aria-selected="false">Projects <small>02</small></button></div>
+      <div class="eitri-list">
+        <a class="eitri-item eitri-item--highlight" href="#"><span class="eitri-item__icon"><svg class="eitri-icon eitri-icon--20"><use href="#i-person"/></svg></span><span class="eitri-item__body"><span class="eitri-item__meta"><span class="eitri-mono">MENTOR · FEEDBACK</span><span class="eitri-mono">12 MIN AGO</span><span class="eitri-dot"></span></span><span class="eitri-title" style="font-size:16px">Priya reviewed your churn dashboard</span><span class="eitri-body">Score 4.5 / 5. Tighten the cohort definitions.</span></span></a>
+        <a class="eitri-item" href="#"><span class="eitri-item__icon"><svg class="eitri-icon eitri-icon--20"><use href="#i-trophy"/></svg></span><span class="eitri-item__body"><span class="eitri-item__meta"><span class="eitri-mono">PR · DEADLIFT</span><span class="eitri-mono">YESTERDAY</span></span><span class="eitri-title" style="font-size:16px">New best: 140 kg × 3</span><span class="eitri-body" style="color:var(--color-text-muted)">5 kg over last month. Form check passed.</span></span></a>
+      </div>
+    </div>
+    <div>
+      <div class="eitri-section-header"><span class="eitri-index">06 / FEEDBACK</span><h2 class="eitri-h2" style="margin:0">States</h2></div>
+      <div style="display:grid;gap:var(--space-12)">
+        <div class="eitri-toast eitri-toast--success"><svg class="eitri-icon eitri-icon--20"><use href="#i-check"/></svg><div><span class="eitri-mono">SUCCESS</span>Task submitted. Your mentor has it.</div><button class="eitri-icon-btn" aria-label="Close"><svg class="eitri-icon eitri-icon--20"><use href="#i-close"/></svg></button></div>
+        <div class="eitri-toast eitri-toast--warning"><svg class="eitri-icon eitri-icon--20"><use href="#i-alert"/></svg><div><span class="eitri-mono">WARNING</span>Task 3 is due tomorrow.</div><button class="eitri-icon-btn" aria-label="Close"><svg class="eitri-icon eitri-icon--20"><use href="#i-close"/></svg></button></div>
+        <div class="eitri-toast eitri-toast--error"><svg class="eitri-icon eitri-icon--20"><use href="#i-alert"/></svg><div><span class="eitri-mono">ERROR</span>Upload failed. Try again.</div><button class="eitri-icon-btn" aria-label="Close"><svg class="eitri-icon eitri-icon--20"><use href="#i-close"/></svg></button></div>
+        <div class="eitri-toast"><svg class="eitri-icon eitri-icon--20"><use href="#i-info"/></svg><div><span class="eitri-mono">INFO</span>Progress saves automatically.</div></div>
+        <div class="eitri-empty"><span class="eitri-empty__icon"><svg class="eitri-icon"><use href="#i-bell"/></svg></span><h3 class="eitri-h2" style="margin:0;font-size:20px">Nothing here yet</h3><p class="eitri-body" style="color:var(--color-text-muted)">Start a project and your feedback shows up here.</p><button class="eitri-btn eitri-btn--primary">Explore projects <svg class="eitri-icon eitri-icon--20"><use href="#i-arrow-up-right"/></svg></button></div>
+        <div class="eitri-dialog" role="dialog" aria-labelledby="dt"><span class="eitri-index">DELETE PROJECT</span><h3 class="eitri-title" id="dt">Delete "Churn dashboard"?</h3><p class="eitri-body">Your submissions and feedback are removed. This cannot be undone.</p><div class="eitri-dialog__actions"><button class="eitri-btn eitri-btn--outline">Cancel</button><button class="eitri-btn eitri-btn--primary">Delete</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eitri-section-header"><span class="eitri-index">07 / APP SHELL</span><h2 class="eitri-h2" style="margin:0">Mobile</h2></div>
+    <div class="phone">
+      <div class="inner"><span class="eitri-index">TODAY · LEG DAY</span><h3 class="eitri-h2" style="margin:0">Squat 5 × 5</h3><div class="row"><span class="eitri-mono">KG</span><div class="eitri-stepper"><button aria-label="Decrease"><svg class="eitri-icon eitri-icon--20"><use href="#i-minus"/></svg></button><output>100</output><button aria-label="Increase"><svg class="eitri-icon eitri-icon--20"><use href="#i-plus"/></svg></button></div></div><button class="eitri-btn eitri-btn--primary eitri-btn--block">Log set <svg class="eitri-icon eitri-icon--20"><use href="#i-check"/></svg></button></div>
+      <nav class="eitri-bottom-nav"><a href="#"><svg class="eitri-icon"><use href="#i-home"/></svg>Home</a><a href="#" aria-current="page"><svg class="eitri-icon"><use href="#i-dumbbell"/></svg>Train</a><a href="#"><svg class="eitri-icon"><use href="#i-calendar"/></svg>Plan</a><a href="#"><svg class="eitri-icon"><use href="#i-trophy"/></svg>PRs</a><a href="#"><svg class="eitri-icon"><use href="#i-account"/></svg>Profile</a></nav>
+    </div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('.themes [data-set]').forEach(b => b.addEventListener('click', () => {
+    document.documentElement.dataset.theme = b.dataset.set;
+    document.querySelectorAll('.themes [data-set]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  }));
+</script>
+</body>
+</html>
