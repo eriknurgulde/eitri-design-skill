@@ -53,8 +53,8 @@
   --radius: 0px;
   --radius-round: 9999px;
   --ease: cubic-bezier(0, 0, 0.2, 1);
-  --duration-hover: 300ms;
-  --duration-fast: 200ms;
+  --duration-hover: 150ms;
+  --duration-fast: 200ms; /* cards */
 
   /* Mobile-first type & spacing (390) */
   --page-pad: 20px;

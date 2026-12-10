@@ -146,7 +146,7 @@ Base unit 4. Common values: `4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64
 ## Effects
 
 - **Heat glow**: layer-blur of heat-colored shapes behind content (hero / auth backgrounds, blur ≈ 140–540).
-- **Glass panel** (auth forms): fill `#636363` @ 27% + background/glass blur ≈ 29.
+- **Glass panel** (auth forms): fill `#636363` @ 27% (not a paint style; source not verified against the style list) + background/glass blur ≈ 29.
 - **Gradient glow line**: the brand gradient on thin lines (2–4px) with a soft glow.
 - No drop shadows on cards.
 
@@ -154,8 +154,8 @@ Base unit 4. Common values: `4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64
 
 | Interaction | Transition |
 |---|---|
-| Hover (buttons, cards, tags) | Smart animate, ease-out, 300ms |
-| Hover (nav links, icon buttons) | Smart animate, ease-out, 200ms |
-| Press | Smart animate, 200ms (or instant) |
+| Hover (buttons, nav, icon buttons) | Smart animate, ease-out, 150ms |
+| Hover (cards) | Smart animate, ease-out, 200ms |
+| Press | Smart animate, 100ms |
 | Page navigation | Dissolve, ease-out, 300ms |
 | Hero title | Typewriter-style frame animation ending on the full words |

@@ -62,11 +62,14 @@ Create an Eitri-style empty state for the My Work page.
 ```
 eitri-design/
 ├── SKILL.md                         # Core rules, workflow, and checklist
+├── scripts/verify.cjs               # Token/font/radius checker for generated HTML
 ├── references/
 │   ├── tokens.md                    # Colors, gradient, type, spacing, radius, effects, motion
-│   ├── components.md                # Component anatomy, variants, and states
+│   ├── components.md                # Component anatomy and variants
+│   ├── states.md                    # State matrix as it exists in Figma, plus proposed extensions
 │   ├── layout-and-breakpoints.md    # Grids and desktop → mobile adaptation rules
 │   ├── patterns-and-voice.md        # Page patterns, flows, and copy voice
+│   ├── flows-and-annotation.md      # Flow annotation: notes, arrow labels, instance-reactions rule
 │   └── figma-source.md              # Styles and components in the Eitri Figma file
 └── assets/
     ├── tokens.json                  # Design tokens

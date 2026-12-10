@@ -25,17 +25,19 @@ Frame naming: `<Page> / <width>` (desktop frames have no suffix), states `<Page>
 
 ## Styles
 
-- Color styles: `Neutrals/…` (9) and `Heat Palette/…` (9) + `Heat Palette/Gradient - Ember → Core Glow`.
+- Color styles: `Neutrals/…` (9) and `Heat Palette/…` (9) + `Heat Palette/Gradient - Ember → Core Glow`. Colors are paint styles only, no color variables; the only variable collection is `Sign-in options`.
+- Effect styles: `Glow/Ember`, `Glow/Core`, `Elevation/Card`, `Elevation/Overlay`.
+- Annotation components: `Note` (Kind Screen, Why, Trigger, Edge case, Decision, State; flows use Screen only) and `Arrow label`. See `flows-and-annotation.md`.
 - Text styles: desktop `Text Font/…` and `Button Font/…`; responsive `Laptop/…`, `Tablet/…`, `Mobile/…`.
 
 ## Responsive component sets (DS page, section 03)
 
 | Component | Key variants |
 |---|---|
-| Button | Style (Primary, Secondary, Outline, Disabled) × Size (Mobile, Mobile L, Tablet, Tablet L) × State (Default, Hover, Pressed); props Label, Show icon, Icon |
-| Tag | Type (Theory, Practice) × Size × State |
-| Text field | Size (Mobile, Tablet); props Label, Value |
-| Option card | State (Default, Hover, Selected) × Size; props Title, Body |
+| Button | Style (Primary, Secondary, Outline, Disabled) × Size (Mobile, Mobile L, Tablet, Tablet L) × State (Default, Hover, Pressed); props Label, Show icon, Icon (Disabled has no interactions) |
+| Tag | Spec only, not in Figma yet (no component set) |
+| Text field | Spec only, not in Figma yet (no component set) |
+| Choice (option card) | State (Default, Hover, Chosen, Disabled); Select option: Selection 0..5 |
 | Comparison card | Type (Theory, Practice) × Size |
 | Role card | Size × State (Default, Hover); props Title, Body, Tags, Icon |
 | Plan card | Plan (Starter, Pro, Pro+) × Size |
@@ -52,4 +54,6 @@ Frame naming: `<Page> / <width>` (desktop frames have no suffix), states `<Page>
 | Home indicator | Device (iPhone, iPad) |
 | nav-icon/* | home, wrench, target, briefcase, account (24×24 wrappers) |
 
-Desktop components (section 01) include: Navigation (Logged In × Page), NavBar Item, CTA, Continue Button, Back Button, Explore more, Practice, Choice, Select option, Checkbox, Toggle, Continue with (Google/Apple), Work card, Resource card, Task step, Checklist item, Starter/Pro/Pro+ plan cards, Cookie banner, typing-title animations, Node graph, and the `icon/*` set.
+Desktop components (section 01) include: Navigation (Logged In × Page), NavBar Item (Default, Hover, Pressed), CTA, Continue Button (Plan Free/Pro/Pro+ × State), Back Button, Explore more, Practice, Go to project (each State: Default, Hover, Pressed, Disabled), Choice, Select option, Checkbox (Tick), Toggle (On), Continue with (Google/Apple; Hover), "Don't have account yet?" (State Default/Hover), Work card (Default, Hover), Resource card, Task step, Checklist item, Starter/Pro/Pro+ plan cards, Cookie banner, typing-title animations, Node graph, and the `icon/*` set.
+
+Full state values per component: `states.md`.

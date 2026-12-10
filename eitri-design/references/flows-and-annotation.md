@@ -14,28 +14,35 @@ How to document prototype flows so a developer or reviewer can follow each journ
 
 - Circle 32px (24 on 390), Graphite 01 fill, 3px ring, Roboto Mono Medium number, White.
 - Ring color follows heat order by step within the lane: 1 Deep Ember, 2 Forge Red, 3 Incandescent, 4 White-hot, then repeat from Forge Orange for 5+. (Do not segment the gradient; badges are plain rings.)
-- Placed top-left, overlapping the frame corner by 12px. Numbers match the arrow order and the note card numbers.
+- Placed top-left, overlapping the frame corner by 12px. Numbers match the arrow order.
 
-## Note cards
+## Notes: exactly one per frame
 
-- Graphite 00 fill, 1px Iron border, square, padding 16, max width 280.
-- Title: Roboto Mono uppercase Forge Orange with the step number (`03 / VALIDATION`). Body: Manrope Regular 14 Silver, at most 3 short lines.
-- Content types: rule, state, copy, edge case. Error notes use a 2px Hot red left border; decisions needing review use a Forge Red border.
-- Attach below the frame with a 1px Iron connector, never over the design.
+- Under every frame there is exactly **one** note, component `Note`, `Kind=Screen`, saying what the screen is. Graphite 00 fill, 1px Iron border, square, padding 16, max width 280. Title in Roboto Mono uppercase Forge Orange with the step number (`03 / VALIDATION`); body Manrope Regular 14 Silver, at most 3 short lines.
+- The Note component also has kinds Why, Trigger, Edge case, Decision and State. **Flows use Screen only**; the other kinds are for ad-hoc review comments, not part of a flow sheet.
+- Attach below the frame with a 1px Iron line, never over the design.
 
-## Arrow legend (always include it, top right of the sheet)
+## Arrows and trigger labels
 
-| Type | Line | Color | Head | Meaning |
-|---|---|---|---|---|
-| Primary | 2px solid | Forge Orange `#F04A16` | filled triangle | Happy path, main CTA |
-| Branch | 2px dashed (6 4) | Hot Orange `#FF741C` | filled triangle | Optional or alternate route (Sign up, Forgot password) |
-| Error | 2px dashed (2 4) | Hot red `#D63212` | filled triangle + `ERR` mono label | Validation or failure route |
-| Back | 1px solid | Ash `#999999` | open arrow-left | Return to a previous step |
+Arrows are **plain vectors**, not FigJam connectors (design files cannot create connectors through the API). They are drawn and moved by hand.
 
-- Orthogonal (90 degree) routing only; arrows leave from the element that triggers them (button, link), labelled in Roboto Mono (`TAP "CONTINUE"`).
-- One label per arrow, no crossings where avoidable; if crossing, break the line with a 6px gap.
-- Legend entries use the same stroke, a sample line 48px long and a mono label.
+| Type | Line | Color | Meaning |
+|---|---|---|---|
+| Main path | solid | Forge Orange `#F04A16` | Happy path, main CTA |
+| Branch | dashed | Silver `#D4D4D4` | Optional or alternate route (Sign up, Forgot password) |
+| Back | dotted | Steel/Ash grey | Return to a previous step |
+
+- Orthogonal (90 degree) routing only; arrows leave from the element that triggers them (button, link). One arrow per trigger, no crossings where avoidable; if crossing, break the line with a 6px gap.
+- **Trigger labels sit on the arrows.** Use the `Arrow label` component: Graphite 00 `#181818` fill, 1px Steel `#666666` stroke, Silver `#D4D4D4` 16px text, radius 4 (the one allowed radius exception on annotation sheets). Centre it on the midpoint of the arrow's **longest segment**. Text is the user action, at most about 6 words (`Tap Continue`, `Submit valid email`).
+- Include a legend (top right of the sheet) with the three arrow styles, a 48px sample line each and a mono label.
+
+## Wiring the prototype
+
+- Default → Hover is ON_HOVER (Smart animate, ease-out, 150 ms); Hover → Pressed is ON_PRESS (100 ms); cards hover 200 ms. Disabled has no interactions.
+- **Instance reactions replace the main component's reactions.** When you add `On click → Navigate to` to an instance, also keep `On hover → Hover` and `While pressing → Pressed` on that instance, or hover dies on that screen.
+- Never delete a main component that instances use (orphaned mains break instance updates). Move it instead.
+- Typewriter title instances on screens use `Frame=Default` (or `Final`), never `Frame=0/1`.
 
 ## Delivery
 
-Every annotation sheet needs: title (Manrope ExtraBold uppercase), breakpoint tag, legend, all lanes, numbered badges matching note cards, and a START marker per flow.
+Every annotation sheet needs: title (Manrope ExtraBold uppercase), breakpoint tag, legend, all lanes, numbered badges, one Screen note under every frame, arrow labels on every arrow, and a START marker per flow.

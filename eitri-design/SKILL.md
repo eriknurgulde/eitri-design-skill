@@ -15,7 +15,7 @@ Always follow this file. Load references only as needed:
 | `references/components.md` | Buttons, cards, navigation, forms, overlays, any reusable UI |
 | `references/states.md` | Building or documenting interactive states (matrix with exact token values) |
 | `references/layout-and-breakpoints.md` | Layout, grids, adapting 1440 / 1024 / 768 / 390 |
-| `references/flows-and-annotation.md` | Prototype flows, swimlanes, step badges, note cards, arrow legend |
+| `references/flows-and-annotation.md` | Prototype flows, swimlanes, step badges, notes, arrow labels, instance-reactions rule |
 | `references/patterns-and-voice.md` | Page sections, product flows, copy |
 | `references/figma-source.md` | Working in the Eitri Figma file (pages, component sets, styles) |
 | `assets/tokens.css`, `assets/tokens.json` | Implementing in code or importing tokens |
@@ -66,27 +66,28 @@ In code, `font-family` lists name only these three, optionally followed by the g
 5. **Depth from surface steps and 1–2px borders** (Iron, Steel, Forge Red); heat glows only where the source design uses them (hero/auth). No drop shadows on cards.
 6. **Use the tokens**: every color from the table, every text from a named style for its breakpoint, icons only from the Eitri set. In HTML, browser defaults leak non-token colors (black text and checkbox/input `color`, white fields, blue accents, default `<a>` blue, `fill`/`stroke` black). Start every file with the reset in `assets/tokens.css` (`color-scheme: dark`; `button, input, select, textarea { font: inherit; color: inherit; }`; `a { color: inherit }`) and set `color` explicitly on every form control and SVG.
 7. **Touch**: tap targets ≥ 44 (48 for primary mobile controls), 8px gap between targets, mobile input text 16px.
-8. **Every interactive element has the states in the matrix**; nothing is hover-only on touch.
+8. **Every interactive element has the states in the Figma states in the matrix**; nothing is hover-only on touch.
 9. **Copy is short, imperative, about real work** (`patterns-and-voice.md`): *Stop studying. Start doing.*
 
 ## Component state matrix
 
-Figma has Default / Hover / Pressed / Selected / Active / Disabled. **Focus, Error and Loading are not in the Figma file**: they are defined here from existing tokens only; call them "proposed" when documenting. Detail and per-component specs: `references/states.md`.
+Figma has State = Default / Hover / Pressed / Disabled on buttons, plus Chosen on Choice (option card), Tick on Checkbox, On on Toggle, Hover only on cards. **Focus, Error and Loading are not in the Figma file**: they are defined from existing tokens only; call them "proposed". **Text field and Tag are spec only (no component set in Figma yet).** Full matrix and per-state hexes: `references/states.md`.
 
-| Component | Default | Hover | Pressed | Focus | Disabled | Error | Loading |
-|---|---|---|---|---|---|---|---|
-| Primary button | Forge Orange fill, White label | Hot Orange | Hot red | 2px Core Glow outline, 2px offset | Iron fill, Steel label | n/a | orange kept, label `LOADING_` (mono), inert |
-| Secondary button | Ash fill, Iron label | Silver fill | Steel fill | outline | as primary | n/a | as primary |
-| Outline button | 1px Steel border, Silver label | Graphite 01 fill, Forge Red border | Graphite 00 fill | outline | as primary | n/a | as primary |
-| Icon button / nav link | Silver / Ash | Iron fill / White | Graphite 00 / Steel | outline | Steel | n/a | n/a |
-| Text field | Iron fill, Steel placeholder | 1px Steel border | n/a | 2px Forge Orange border | Graphite 00 fill, Steel text | 2px Hot red border + Hot red mono message + icon | n/a |
-| Option card | Graphite 00, 1px Iron | Graphite 01, Steel border | Graphite 01 | outline | Steel text | n/a | n/a |
-| Option card, selected | Graphite 01, 2px Forge Orange border, orange check | keep | keep | outline | n/a | n/a | n/a |
-| Checkbox / toggle | Steel-border box / Iron track, on = Forge Orange | Iron fill | n/a | outline | Iron | Hot red border | n/a |
-| Tag | Theory: Iron border, Ash text; Practice: Silver fill, Forge Orange text | Practice: White fill, 2px Forge Orange border, Hot Orange text | n/a | outline | n/a | n/a | n/a |
-| Card (role/plan/work) | Graphite 00 | Graphite 01 | n/a | outline | n/a | n/a | Graphite 01 skeleton blocks |
+| Component | Default | Hover | Pressed | Disabled |
+|---|---|---|---|---|
+| CTA (primary) | Forge Orange fill, White text | Hot Orange | Forge Red | Iron fill, Steel text |
+| Back Button | Graphite 01 fill, Ash text | Iron | Graphite 00 | Iron fill, Steel text |
+| Continue Button (Free / Pro / Pro+) | Ash / Hot red / Hot Orange | Silver / Forge Orange / Incandescent | Steel / Forge Red / Forge Orange | Iron fill, Steel text |
+| Explore more | Ash fill, Iron text | Silver fill, Forge Orange text | Ash fill, Forge Orange text | Iron fill, Steel text |
+| Practice | Silver fill, Forge Orange text | White fill, Hot Orange text | Ash fill | Iron fill, Steel text |
+| Go to project (30px icon) | Silver | White | Ash | Iron fill, Steel icon |
+| Choice (option card) | Ash fill; Chosen = Silver fill + 1px Forge Orange border, ticked | Silver | n/a | Iron fill, Steel text |
+| NavBar Item | Default | Hover | Pressed | n/a |
+| Card (role / plan / work) | Default | Hover | n/a | n/a |
+| Checkbox / Toggle | Tick or On = False / True, click toggles | n/a | n/a | n/a |
+| Text field, Tag | spec only, not in Figma yet | | | |
 
-Transitions: hover 300ms ease-out (200ms for nav links and icon buttons), press 200ms. Mobile/tablet: pressed is required, hover optional.
+Focus ring (proposed): 2px Core Glow outline, 2px offset. Transitions in the prototype: hover Smart animate ease-out 150ms, press 100ms, cards 200ms. Mobile/tablet: pressed is required, hover optional.
 
 ## Breakpoint rules
 
@@ -101,7 +102,7 @@ Each breakpoint is its own self-contained flow (no links across breakpoints). Co
 
 ## Flow and annotation (summary)
 
-Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding, Workspace) per breakpoint, frames left to right in step order; **numbered step badges** (circle, Graphite 01 fill, 3px heat ring, Roboto Mono number) above each frame; **note cards** (Graphite 00, 1px Iron, mono title) below frames for rules, states and copy; fixed **arrow legend**: primary = 2px Forge Orange solid; branch = 2px Hot Orange dashed; error = 2px Hot red dashed labelled `ERR`; back = 1px Ash solid with an arrow-left head. Annotation sheets are dark, square and tokenized like everything else. Spec: `references/flows-and-annotation.md`.
+Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding, Workspace) per breakpoint, frames left to right in step order; **numbered step badges** (circle, Graphite 01 fill, 3px heat ring, Roboto Mono number) above each frame; exactly **one note** (`Kind=Screen`) under every frame saying what the screen is; **arrow labels** (the `Arrow label` component) on the arrows with the user action; arrows are plain vectors, not FigJam connectors: orange solid = main path, silver dashed = branch, grey dotted = back. Annotation sheets are dark, square and tokenized like everything else. Spec: `references/flows-and-annotation.md`.
 
 ## Anti-patterns (reject on sight)
 
@@ -127,7 +128,7 @@ Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding
 - [ ] Only Climate Crisis, Manrope, Roboto Mono (status-bar chrome excepted), each in its role
 - [ ] `border-radius: 0` except circles and system pills; no light mode; no card shadows
 - [ ] Gradient, if any, is the single continuous Ember → Core Glow
-- [ ] States per matrix (hover, pressed, focus, disabled; error/loading where relevant)
+- [ ] States per matrix (hover, pressed, disabled; focus/error/loading are proposed, add where relevant)
 - [ ] Tap targets ≥ 44, mobile inputs 16px; mobile/tablet frames have status bar, home indicator, bottom nav or action bar
 - [ ] Primary CTA is Forge Orange with a trailing ↗ (Core Glow) on forward moves
-- [ ] Copy short and imperative; flow docs have swimlanes, numbered badges, legend
+- [ ] Copy short and imperative; flow docs have swimlanes, numbered badges, one Screen note per frame, arrow labels, legend

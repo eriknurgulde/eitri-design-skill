@@ -31,7 +31,7 @@ Neutrals from BG - Void (#080808) to White, and the Heat Palette from Ember to C
 
 ### Components: Buttons & CTA
 ![Buttons and CTA](images/05-buttons-cta.png)
-CTA, Explore more, Practice, Back, Continue and Go to project.
+CTA, Explore more, Practice, Back, Continue and Go to project, each with Default, Hover, Pressed and Disabled states.
 
 ### Flow map
 ![Flow map](images/06-flow-map.png)
@@ -39,11 +39,11 @@ Five stages from landing to workspace. Orange arrow is the main path, silver das
 
 ### Annotation kit
 ![Annotation kit](images/07-annotation-kit.png)
-Note (Why, Trigger, Edge case, Decision, State), Step badge, Lane heading and the three arrow styles. Used only on flow pages, never inside a product screen.
+Note (kinds Screen, Why, Trigger, Edge case, Decision, State; flows use Screen only), Arrow label, Step badge, Lane heading and the three arrow styles. Used only on flow pages, never inside a product screen.
 
 ### Flow: Desktop 1440
 ![Desktop flow](images/08-flow-desktop-1440.png)
-16 screens: landing and cookie consent, authentication (sign in, sign up, forgot password, email sent), five onboarding steps, the offer and the workspace (profile, project description, project build, settings). Arrows show where each CTA leads, badges give the reading order and the notes under every screen say how, why and what can go wrong. The same journey exists at 1024, 768 and 390, and every page is a click-through prototype.
+16 screens: landing and cookie consent, authentication (sign in, sign up, forgot password, email sent), five onboarding steps, the offer and the workspace (profile, project description, project build, settings). Arrows show where each CTA leads with the user action written on the arrow, badges give the reading order and the single note under every screen says what the screen is. The same journey exists at 1024, 768 and 390, and every page is a click-through prototype.
 
 ### Flow: Mobile 390
 ![Mobile flow](images/09-flow-mobile-390.png)
