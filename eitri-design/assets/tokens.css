@@ -1,4 +1,4 @@
-/* Eitri design tokens — generated from the Eitri Figma DS */
+/* Eitri design tokens. Mirrors assets/tokens.json and the Figma Primitives / Theme / Layout collections. */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Roboto+Mono:wght@400;500&display=swap');
 /* Climate Crisis: https://fonts.google.com/specimen/Climate+Crisis */
 @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap');
@@ -26,7 +26,7 @@
   --eitri-white-hot: #ffd56a;
   --eitri-core-glow: #fff1c2;
 
-  /* Brand gradient — always used whole */
+  /* Brand gradient: always used whole */
   --eitri-gradient: linear-gradient(90deg, #4a0804 0%, #700d06 12.5%, #a51d0b 25%, #d63212 37.5%, #f04a16 50%, #ff741c 62.5%, #ff9d2e 75%, #ffd56a 87.5%, #fff1c2 100%);
 
   /* Semantic */
@@ -43,6 +43,43 @@
   --color-primary-hover: var(--eitri-hot-orange);
   --color-primary-pressed: var(--eitri-hot-red);
   --color-emphasis-border: var(--eitri-forge-red);
+
+  /* Theme roles (mirror the Figma "Theme" collection; switch with data-theme, see below) */
+  --color-surface-muted: var(--eitri-iron);
+  --color-border-strong: var(--eitri-steel);
+  --color-text-subtle: var(--eitri-steel);
+  --color-on-primary: var(--eitri-white);
+  --color-on-primary-icon: var(--eitri-core-glow);
+  --color-accent: var(--eitri-forge-orange);
+  --color-accent-hover: var(--eitri-hot-orange);
+  --color-emphasis: var(--eitri-forge-red);
+  --color-accent-surface: var(--eitri-ember);
+  --color-secondary: var(--eitri-ash);
+  --color-secondary-hover: var(--eitri-silver);
+  --color-secondary-pressed: var(--eitri-steel);
+  --color-on-secondary: var(--eitri-iron);
+
+  /* States: never color alone, always icon + word */
+  --state-success: var(--eitri-white-hot);
+  --state-warning: var(--eitri-incandescent);
+  --state-error: var(--eitri-hot-orange);
+  --state-error-border: var(--eitri-hot-red);
+  --state-error-surface: var(--eitri-ember);
+  --state-info: var(--eitri-silver);
+
+  /* Heat scale 1 (coolest) to 5: effort zones, levels, spice, severity */
+  --heat-1: var(--eitri-deep-ember);
+  --heat-2: var(--eitri-forge-red);
+  --heat-3: var(--eitri-forge-orange);
+  --heat-4: var(--eitri-incandescent);
+  --heat-5: var(--eitri-white-hot);
+
+  /* Spacing scale (base 4) */
+  --space-4: 4px; --space-6: 6px; --space-8: 8px; --space-10: 10px; --space-12: 12px; --space-16: 16px;
+  --space-20: 20px; --space-24: 24px; --space-28: 28px; --space-32: 32px; --space-40: 40px; --space-48: 48px;
+  --space-56: 56px; --space-64: 64px; --space-80: 80px; --space-96: 96px; --space-104: 104px;
+  --card-pad: 16px;
+  --card-gap: 12px;
 
   /* Type families */
   --font-display: 'Climate Crisis', 'Manrope', sans-serif;
@@ -72,6 +109,23 @@
   --tap: 44px;
 }
 
+/* Theme modes (same as the Figma Theme collection). Put data-theme on <html> or any container. */
+[data-theme="ember"] {
+  --color-primary: var(--eitri-hot-red); --color-primary-hover: var(--eitri-forge-orange); --color-primary-pressed: var(--eitri-forge-red);
+  --color-accent: var(--eitri-hot-orange); --color-accent-hover: var(--eitri-incandescent);
+  --color-emphasis: var(--eitri-hot-red); --color-emphasis-border: var(--eitri-hot-red);
+}
+[data-theme="spark"] {
+  --color-primary: var(--eitri-incandescent); --color-primary-hover: var(--eitri-white-hot); --color-primary-pressed: var(--eitri-hot-orange);
+  --color-on-primary: var(--eitri-void); --color-on-primary-icon: var(--eitri-deep-ember);
+  --color-accent: var(--eitri-incandescent); --color-accent-hover: var(--eitri-white-hot);
+  --color-emphasis: var(--eitri-hot-orange); --color-emphasis-border: var(--eitri-hot-orange); --color-accent-surface: var(--eitri-deep-ember);
+}
+[data-theme="forge-aa"] {
+  --color-on-primary: var(--eitri-void); --color-on-primary-icon: var(--eitri-ember);
+  --color-text-subtle: var(--eitri-ash); --color-text-placeholder: var(--eitri-ash);
+}
+
 @media (min-width: 768px) { /* Tablet */
   :root {
     --page-pad: 32px; --section-gap: 88px;
@@ -82,7 +136,7 @@
     --fs-title: 22px; --lh-title: 28px;
     --fs-lead: 17px; --lh-lead: 26px;
     --fs-body: 16px; --lh-body: 24px;
-    --fs-label: 15px; --fs-mono: 13px; --fs-button: 16px; --tap: 48px;
+    --fs-label: 15px; --fs-mono: 13px; --fs-button: 16px; --tap: 48px; --card-pad: 24px; --card-gap: 16px;
   }
 }
 @media (min-width: 1024px) { /* Laptop */
@@ -97,7 +151,7 @@
 }
 @media (min-width: 1280px) { /* Desktop (1440 design) */
   :root {
-    --page-pad: 80px; --section-gap: 108px;
+    --page-pad: 80px; --section-gap: 108px; --card-gap: 24px;
     --fs-hero: 119px; --lh-hero: 112px;
     --fs-display-l: 108px; --lh-display-l: 130px;
     --fs-display-m: 72px; --lh-display-m: 88px;
@@ -121,7 +175,7 @@ body { background: var(--color-bg); color: var(--color-text-body); font: 400 var
 .eitri-label { font: 400 var(--fs-mono)/1.4 var(--font-mono); text-transform: uppercase; color: var(--color-primary); }
 .eitri-card { background: var(--color-surface); border-radius: var(--radius); }
 .eitri-btn { min-height: var(--tap); padding: 0 24px; border: 0; border-radius: var(--radius); font: 700 var(--fs-button)/1 var(--font-ui); display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: background var(--duration-hover) var(--ease); cursor: pointer; }
-.eitri-btn--primary { background: var(--color-primary); color: var(--color-text); }
+.eitri-btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
 .eitri-btn--primary:hover { background: var(--color-primary-hover); }
 .eitri-btn--primary:active { background: var(--color-primary-pressed); }
 .eitri-btn--secondary { background: var(--eitri-ash); color: var(--eitri-iron); }

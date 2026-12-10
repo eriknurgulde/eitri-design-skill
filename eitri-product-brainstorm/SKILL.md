@@ -1,6 +1,6 @@
 ---
 name: eitri-product-brainstorm
-description: "v1.0.0 — Product brainstorming for Eitri: from an idea to a feature brief and a FigJam flowchart of screens, which the eitri-design skill uses to build layouts. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Triggers: brainstorm, idea, new feature, scenario, user flow, flowchart, screen list, brief."
+description: "v1.1.0. Product brainstorming for Eitri: from an idea to a feature brief and a FigJam flowchart of screens, which the eitri-design skill uses to build layouts. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Triggers: brainstorm, idea, new feature, scenario, user flow, flowchart, screen list, brief."
 ---
 
 # Eitri product brainstorming
@@ -37,7 +37,18 @@ The output is two artifacts for the eitri-design skill:
    if they change the screen.
 4. A transition label is the user's action in their words:
    "tapped Pay".
-5. Don't build layouts. That's the eitri-design skill's job.
+5. Don't build layouts. That's the eitri-design skill's job. But do say
+   what each screen is for visually: fill the Hero, Primary action, Key
+   content and Visual moment columns of the screens table (recipes in
+   eitri-design `references/quality-bar.md`). A screen whose biggest thing
+   is a list row is not designed yet.
+6. Sample content: write a short `Sample data` block with realistic,
+   domain-specific examples (item names, prices in the right currency,
+   times) marked as sample, so screens never fall back to "Item 1" or
+   "Title". Real rules and limits still come from the person.
+7. No AI slop in anything you write: no emoji, no em dashes, no
+   exclamation marks, no hype words (unlock, seamless, elevate), in the
+   brief, screen names, flowchart labels or replies.
 
 ## Eitri specifics
 
@@ -46,5 +57,7 @@ The output is two artifacts for the eitri-design skill:
   Don't ask about a light theme: write "Dark theme: yes (dark only)".
 - Theme mode: Eitri itself is Forge. For another product, note the
   Theme mode (Forge, Ember, Spark, Forge AA) in the brief if known.
+- For another product, write in that product's words (coffee: menu,
+  order, pickup; gym: program, set, PR), never Eitri's career words.
 - Use Eitri's voice in flow and screen names: short, direct, about real
   work ("Submit task", "Book a slot"), not marketing words.

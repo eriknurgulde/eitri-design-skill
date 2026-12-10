@@ -1,25 +1,57 @@
 ---
 name: eitri-design
-description: 'v1.1.1 — Design or code anything in the Eitri visual language (dark industrial "learn by doing" career platform; near-black #080808, heat palette Ember to Core Glow, Climate Crisis + Manrope + Roboto Mono, 0px radius, no light mode). Use for any Eitri screen, component, state sheet, landing/auth/onboarding/pricing/workspace page, marketing asset, prototype flow or flow annotation, in Figma, HTML/CSS, React or other media, at 1440, 1024, 768 or 390. Trigger on "Eitri", "forge/heat palette UI", or edits to existing Eitri designs. Also lays out a feature''s screens as a Figma flow section from a brief and FigJam flowchart.'
+description: 'v1.2.0. Mobile-first design system of Eitri, a dark, industrial "stop studying, start doing" career platform (heat palette on near-black #080808, Climate Crisis display, Manrope UI, Roboto Mono labels, square corners, no light mode). Use to design, mock up, extend or code any Eitri screen, component, prototype or marketing asset in Figma, HTML/CSS or React, from 390 mobile up to 768, 1024 and 1440. Also use when the user wants this heat/forge look for another effort-driven product (gym or training app, combat sports, bootcamp, maker space, BBQ or coffee brand, night event, dev tool, on-call dashboard): the result must read as that product, not as Eitri. Enforces a quality bar (one hero per screen, real domain content, real components) and bans AI slop (emoji, hype copy, template layouts). Lays out a feature''s flow as a Figma section from a brief and FigJam flowchart. Not for light-mode, healthcare or calm wellness, kids, or red/green finance products.'
 ---
 
 # Eitri Design Skill
 
-Eitri helps people stop studying and start doing: realistic projects, mentors, and a portfolio of real work. The UI is a **forge at night**: near-black workspace, hot orange/ember accents, heavy display type, mono "spec sheet" labels, square geometry.
+Eitri helps people stop studying and start doing. The interface feels like a **forge at night**: a near-black workspace, hot orange/ember accents that rise with effort, heavy display type, mono "spec sheet" labels, and square, no-nonsense geometry. **Design mobile first**: the 390 app screen is the primary canvas; larger breakpoints are adaptations of it.
 
-Always follow this file. Load references only as needed:
+Two promises on every run: the result **looks designed** (a clear hero, real components, one deliberate visual moment), and it **fits the product it was made for** (the target file's or codebase's own components, the product's real content and vocabulary). Nothing that looks machine-made ships: no emoji, no hype copy, no template layouts. How: `references/quality-bar.md`.
+
+## Style identity
+
+**What it is:** *Industrial dark* or *forge* style, a heat-accented, near-brutalist take on dark UI. It sits between techwear/utility design (spec-sheet labels, hard edges, measured data) and the warmth of fire (an ember-to-white-hot palette that "heats up" with progress). Think of a workshop at night, with the furnace as the only light.
+
+**Emotions it should invoke:**
+
+| Feel | Comes from |
+|---|---|
+| **Determination, grit**: "I'm here to work" | Imperative uppercase headlines, ExtraBold type, zero ornament |
+| **Heat and momentum**: effort turning into progress | Heat palette that gets hotter with level/progress; the continuous gradient |
+| **Focus**: nothing competes with the task | Near-black canvas, one accent, one primary action per screen |
+| **Credibility, craft**: this is real work, measured | Roboto Mono spec labels, numbers, square precise geometry |
+| **Respect**: honest, never hype | Short direct copy, encouraging without exclamation marks |
+
+**Personality:** direct, tough, honest, focused, warm underneath. A good coach or a senior engineer: demanding, but on your side.
+
+**Feels like:** a forge, a garage after hours, a strength gym at 6 a.m., motorsport telemetry, a techno poster, a blueprint.
+**Never feels like:** cozy, cute, pastel, bubbly, corporate-blue, luxurious-soft, clinical-white.
+
+**Influences:** blacksmithing and heat-treat color charts, industrial spec sheets and labels, terminal/CLI UIs, Swiss uppercase typography, climate "warming stripes" (Climate Crisis typeface), sports performance dashboards.
+
+**Use cases:** Eitri itself (learn by doing, careers, portfolios) and any **effort-driven** product: gyms and training apps, combat sports, endurance, bootcamps and trade schools, hackathons, maker spaces, garages and motorsport, fire-driven food (BBQ, hot sauce, coffee roasting), night events, developer tools and on-call dashboards, habit/streak trackers. Poor fit for healthcare, calm wellness, kids, light-mode or red/green finance. Full map and adaptation steps: `references/use-cases.md`.
+
+Load the reference you need:
 
 | File | Load when |
 |---|---|
-| `references/tokens.md` | Any type style, spacing, border, effect or motion value (full per-breakpoint scales) |
-| `references/components.md` | Buttons, cards, navigation, forms, overlays, any reusable UI |
+| `references/quality-bar.md` | **Always.** Fit the project, per-screen recipes, the AI-slop ban list, the gate |
+| `references/mobile.md` | **Always for screen work.** App shell, safe areas, thumb zone, navigation, sheets, forms, keyboard, 320–430 widths |
+| `references/tokens.md` | Any color, theme mode, type style, spacing, radius, effect or motion value |
+| `references/components.md` | Building or placing any component (Figma sets, CSS classes, icons) |
 | `references/states.md` | Building or documenting interactive states (matrix with exact token values) |
-| `references/layout-and-breakpoints.md` | Layout, grids, adapting 1440 / 1024 / 768 / 390 |
-| `references/flows-and-annotation.md` | Prototype flows, swimlanes, step badges, notes, arrow labels, instance-reactions rule |
-| `references/arrows.md` | Drawing flow arrows: cloning a connector pasted from FigJam, or plain vectors |
+| `references/layout-and-breakpoints.md` | Scaling a mobile screen up to 768 / 1024 / 1440 |
 | `references/patterns-and-voice.md` | Page sections, product flows, copy |
-| `references/figma-source.md` | Working in the Eitri Figma file (pages, component sets, styles) |
-| `assets/tokens.css`, `assets/tokens.json` | Implementing in code or importing tokens |
+| `references/use-cases.md` | Applying Eitri to a non-Eitri product (gym, food, events, dev tools...) or judging fit |
+| `references/flows-and-annotation.md` | Prototype flows, swimlanes, step badges, notes, arrow labels |
+| `references/arrows.md` | Drawing flow arrows: cloning a connector pasted from FigJam, or plain vectors |
+| `references/figma-source.md` | Working in Figma: bootstrap scripts, the original Eitri file, theme binding |
+| `assets/tokens.json`, `assets/tokens.css` | Implementing in code; single source of truth for tokens |
+| `assets/code/components.css`, `assets/code/gallery.html` | Ready-to-use CSS components and a live gallery |
+| `assets/icons/` | SVG line icons (`*.svg`, `sprite.svg`, source `icons.json`); the only icons allowed |
+| `assets/figma/` | Figma bootstrap scripts `01`–`04` (run with `use_figma`) |
+| `scripts/verify.cjs` | Checking generated HTML: tokens, fonts, radius, light mode, slop |
 
 ## Token table (the only colors you may use)
 
@@ -60,15 +92,18 @@ In code, `font-family` lists name only these three, optionally followed by the g
 
 ## Non-negotiable rules
 
-1. **Dark only.** No light mode or light theme; never ship `prefers-color-scheme: light`. Page `#080808`; surfaces step Graphite 00 → Graphite 01 → Iron.
-2. **Heat is the only accent family.** Primary action is Forge Orange. No blue/green/purple; success, links, toggles and errors use heat colors, paired with an icon or text (never color alone).
-3. **One continuous gradient**: Ember → Core Glow. No other gradient (no purple-blue, no generic orange-pink, no white-to-grey sheen), never split.
-4. **Square geometry**: `border-radius: 0` on cards, buttons, inputs, tags, panels, sheets, images, focus outlines. Only circles (step badges, avatars, toggle knobs) and system pills (camera island, home indicator; mark them `data-system="pill"`) are round.
-5. **Depth from surface steps and 1–2px borders** (Iron, Steel, Forge Red); heat glows only where the source design uses them (hero/auth). No drop shadows on cards.
-6. **Use the tokens**: every color from the table, every text from a named style for its breakpoint, icons only from the Eitri set. In HTML, browser defaults leak non-token colors (black text and checkbox/input `color`, white fields, blue accents, default `<a>` blue, `fill`/`stroke` black). Start every file with the reset in `assets/tokens.css` (`color-scheme: dark`; `button, input, select, textarea { font: inherit; color: inherit; }`; `a { color: inherit }`) and set `color` explicitly on every form control and SVG.
-7. **Touch**: tap targets ≥ 44 (48 for primary mobile controls), 8px gap between targets, mobile input text 16px.
-8. **Every interactive element has the states in the Figma states in the matrix**; nothing is hover-only on touch.
-9. **Copy is short, imperative, about real work** (`patterns-and-voice.md`): *Stop studying. Start doing.*
+1. **Mobile first.** Start every screen at 390×844 as an app screen (status bar, content, fixed bottom nav or action bar, home indicator). Check it still works at 320 and 430. Only then adapt up (see `layout-and-breakpoints.md`).
+2. **Dark only.** Page background is `BG - Void #080808`. Surfaces step up Graphite 00 `#181818` → Graphite 01 `#202020` → Iron `#343434`. No light surfaces.
+3. **Heat is the only accent family.** Accents come from the Heat Palette (Ember → Core Glow). The primary action color is the Theme `primary` role (Forge Orange `#F04A16` in the default Forge mode). No blues, greens or purples; success, warning, error and info use heat colors + an icon + a word (see `tokens.md` › States).
+4. **One continuous brand gradient**, Ember → Core Glow through all nine heat colors. Never split it; draw one shape across many elements.
+5. **Three typefaces, one job each.** Climate Crisis: big uppercase display words only. Manrope: everything else (headings ExtraBold UPPERCASE, titles Bold, body Regular, labels Medium). Roboto Mono: small uppercase meta labels, counters, indices (`01 / CONTEXT`, `LEVEL 3 · HARD`); type them in CAPS.
+6. **Square geometry.** 0 radius on cards, buttons, inputs, sheets, tags, badges. Only circles (avatars, dots, step badges, toggle knobs) and system pills (Dynamic Island, home indicator) are round.
+7. **No decoration for its own sake.** Depth from surface steps, 1–2px borders and heat glows. No drop shadows.
+8. **Use tokens, never raw values.** In Figma bind colors to the `Theme` variables (or Eitri color styles), spacing to `space/*` / `Layout` variables, text to named text styles. In code use `tokens.css` variables and start every file with its reset (`color-scheme: dark`; form controls `font: inherit; color: inherit`; `a { color: inherit }`) so browser defaults don't leak black text, white fields or blue links. No new colors, fonts, radii or icons outside the set.
+9. **Touch first.** Tap targets ≥ 44×44 (48 for primary mobile controls, 52 for the main CTA), ≥ 8px apart, inputs 16px text, primary actions in the bottom third (thumb zone).
+10. **Every interactive element has states.** Mobile/tablet: Default → Pressed (and Active/Selected where relevant). Desktop/laptop add Hover (smart animate ease-out 150ms; cards 200ms). Focus ring (proposed): 2px Core Glow outline, 2px offset. Nothing hover-only.
+11. **Copy is short, direct, about real work.** Imperative headlines ≤ 6 words, body ≤ 2 sentences, buttons 1–3 words + ↗ for forward moves.
+12. **Fit the product, look designed, no slop.** Read the target file or codebase first and reuse what it has; fill screens with the product's real content; give every screen one hero, one primary action and one visual moment; never use emoji, hype words or template layouts. Spec and gate: `references/quality-bar.md`.
 
 ## Component state matrix
 
@@ -109,30 +144,42 @@ Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding
 
 - Rounded corners on anything but circles and system pills; pill buttons; soft cards.
 - Light mode, white or grey page backgrounds, `prefers-color-scheme: light`, solid `#fff` / `#000`.
-- Generic gradients (blue-purple, orange-pink, white-to-grey), segmented heat gradients, non-heat glows.
-- Wrong fonts: Inter/Arial/Roboto/system fonts as UI face; Climate Crisis for body; Manrope or mono for big display words; mixed-case headings.
-- Drop shadows on cards, glassmorphism outside the auth panel, emoji or stock icons, invented hex values.
+- Generic gradients (blue-purple, orange-pink, white-to-grey), segmented heat gradients, non-heat glows, gradient text.
+- Wrong fonts: Inter/Arial/Roboto/system fonts as UI face; Climate Crisis for body; Manrope or mono for big display words; mixed-case or Title Case headings.
+- Drop shadows on cards, glassmorphism outside the auth panel, stock or off-set icons, invented hex values.
 - Color as the only state signal; hover-only affordances on touch.
-- Hype copy, passive voice, lorem ipsum, headlines over 6 words.
+- **AI slop** (full list in `quality-bar.md`): emoji or pictographs anywhere (UI, data, layer names, notes, FigJam, briefs); `✓ ★ •` as icons; em dashes or exclamation marks in UI copy; hype words (unlock, elevate, seamless); lorem ipsum, "Title", "Item 1", John Doe; the centered-hero-plus-three-cards template; screens of plain text rows; default layer names like `Frame 12`.
+- Eitri career copy (mentors, briefs, portfolios) left in another product; generic nouns instead of the product's real content.
 
 ## Workflow
 
-1. Identify breakpoint(s); mobile/tablet are **app screens** with status bar, home indicator, fixed bottom nav or action bar.
-2. Pick the page pattern (`patterns-and-voice.md`); compose from `components.md` before drawing anything new.
-3. Apply the breakpoint type scale and spacing; add the full state set.
-4. Wire flows per breakpoint; annotate per `flows-and-annotation.md`.
-5. Run the checklist. When producing code, also script-check computed colors, font families and radii.
+0. **Fit the project.** Read the target first: the Figma file's libraries and existing screens, or the codebase's components, tokens, routes and data; the brief if there is one. Pick the domain row in `use-cases.md`. Write the 5-line fit note from `quality-bar.md` (product, vocabulary, what heat means, real content, what you reuse).
+1. **Frame the mobile screen.** 390×844 app frame: Status bar (47) → Top app bar (56) or Large-title bar → scrolling content (20px sides) → fixed App bottom nav (85) **or** Action bar (wizards, forms, detail, checkout) → Home indicator (34). See `mobile.md` for which shell each screen type uses.
+2. **Pick the theme, pattern and recipe.** Eitri = Forge; other products take the Theme mode from `use-cases.md`. Page pattern from `patterns-and-voice.md`; per-screen recipe (hero, primary action, key content, visual moment) from `quality-bar.md`.
+3. **Compose from components** (`components.md`). Reuse the target's own components first. In Figma, if the file has no Eitri components yet, run the bootstrap scripts first (`figma-source.md`). Build new parts only from tokens and the same anatomy. No screen is built from bare text rows.
+4. **Apply mobile type and spacing**: `Mobile/*` text styles (or `Responsive/*` + Layout mode `Mobile`), page padding 20, section gap 56–72, card padding 16–20, card gap 10–12. At least three type steps per screen.
+5. **Fill with real content** from the product's domain, consistent across screens. Write copy in the voice (`patterns-and-voice.md`).
+6. **Add states and flows.** Pressed states, sheet/dialog flows, empty, loading and error states for every list or form.
+7. **Run the gate** (`quality-bar.md` section 5): mechanical slop/token checks, then a 1x screenshot of each screen scored on the rubric. Rework anything below 2 before going on.
+8. **Adapt up** only after mobile passes: 768 (tablet app), 1024 and 1440 (web) via `layout-and-breakpoints.md`. Each breakpoint is its own prototype flow.
+9. **Annotate** (flows, notes, arrows) only after the screens pass the gate. Then run the checklist.
 
 ## Pre-delivery checklist
 
-- [ ] Every color is in the token table (or an allowed alpha derivation); background `#080808`
-- [ ] Only Climate Crisis, Manrope, Roboto Mono (status-bar chrome excepted), each in its role
-- [ ] `border-radius: 0` except circles and system pills; no light mode; no card shadows
-- [ ] Gradient, if any, is the single continuous Ember → Core Glow
-- [ ] States per matrix (hover, pressed, disabled; focus/error/loading are proposed, add where relevant)
-- [ ] Tap targets ≥ 44, mobile inputs 16px; mobile/tablet frames have status bar, home indicator, bottom nav or action bar
-- [ ] Primary CTA is Forge Orange with a trailing ↗ (Core Glow) on forward moves
-- [ ] Copy short and imperative; flow docs have swimlanes, numbered badges, one Screen note per frame, arrow labels, legend
+- [ ] Fit note written; target's components reused; content is the product's own, specific and consistent across screens
+- [ ] Every screen: one hero, one primary action in the thumb zone, 2–4 content blocks, one visual moment, three or more type steps
+- [ ] Gate passed: `verify.cjs` (HTML) or the Figma scan in `quality-bar.md` lists nothing; every screen scores 2 on every rubric line
+- [ ] No emoji, pictographs, em dashes, exclamation marks, hype words or placeholder text anywhere, including layer names, notes and labels
+- [ ] Mobile 390 screen exists and is the reference; it works at 320 (no clipped text, no horizontal scroll) and 430
+- [ ] Status bar, home indicator, and a fixed bottom nav **or** action bar; content padded so nothing hides behind them (~117px bottom)
+- [ ] Tap targets ≥ 44, primary ≥ 48 (52 main mobile CTA), mobile inputs 16px
+- [ ] Every color in the token table (or an allowed alpha derivation); background `#080808`; accents only heat / Theme roles
+- [ ] States use icon + word, never color alone; Steel only for placeholders, disabled and decoration
+- [ ] Only Climate Crisis, Manrope, Roboto Mono, each in its role; headings uppercase; text on named styles
+- [ ] `border-radius: 0` except circles and system pills; no light mode; no card shadows; gradient, if any, is the single Ember → Core Glow
+- [ ] Primary CTA uses the primary role with a trailing ↗ (Core Glow) on forward moves
+- [ ] Pressed states on mobile; hover + pressed on desktop; empty, loading and error states for lists and forms
+- [ ] Flow docs: swimlanes, numbered badges, one Screen note per frame, arrow labels, legend
 
 ## Laying out a feature: brief, flowchart, section
 
@@ -144,7 +191,8 @@ Before building, read `features/<feature>/brief.md` and the FigJam flowchart lin
 (get_figjam). Take screens, codes, labels and transitions from there. No brief or flowchart: ask to
 run `eitri-product-brainstorm`; don't build from a feature name alone.
 
-1. One feature, one Figma section per breakpoint, on Void: "<Area> — flows · <width>". Build 390 first.
+0. Screens before annotation: build every screen to `quality-bar.md` (recipe per screen type, real components, the brief's Hero and Visual moment columns) and pass its gate first. Lanes, notes and arrows around weak screens are wasted work.
+1. One feature, one Figma section per breakpoint, on Void: "<Area> · flows · <width>". Build 390 first.
 2. Section title top left (x 100, y 40): Manrope ExtraBold uppercase, one line of description in Manrope Silver, breakpoint tag, arrow legend top right.
 3. One lane per flowchart frame, top to bottom along the user's path. Lane header as in `flows-and-annotation.md`, with the lane letter: `A / PICK A DRINK`. Screens left to right by step.
 4. A branch is its own row under the screen where it starts; its first screen sits in the next column. The next lane starts one column to the right of the previous lane's last main-path frame, in the first row below any branch rows.
@@ -156,4 +204,4 @@ run `eitri-product-brainstorm`; don't build from a feature name alone.
 10. One arrow per flowchart transition, styled per the legend (main path solid Forge Orange, branch dashed Silver, back dotted grey), with an `Arrow label` carrying the flowchart's label. How to draw them: `references/arrows.md`. Layout first, arrows after. Arrows leave and enter through side edges and turn only inside the column gap; never route down through a frame's bottom edge (the label and note are there). Two verticals in the same gap get separate x positions so they never cross; if two labels collide, slide one along its segment.
 11. Data is consistent across all screens (same item, same price). Placeholders like "Title" are a mistake.
 12. Added or removed a screen: renumber codes along the path with no gaps, and fix frame names, badges, notes, arrows and labels.
-13. Before handing off, check the section: no arrow segment crosses a frame, label or note; no two labels overlap; every flowchart rectangle is a frame and every transition is an arrow; text uses only the three Eitri fonts. Then take one screenshot.
+13. Before handing off, check the section: no arrow segment crosses a frame, label or note; no two labels overlap; every flowchart rectangle is a frame and every transition is an arrow; text uses only the three Eitri fonts. Run the Figma scan from `quality-bar.md` on the section, then take one screenshot.

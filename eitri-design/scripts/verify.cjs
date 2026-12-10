@@ -3,7 +3,8 @@
 // Checks: colors in token list, fonts only Climate Crisis / Manrope / Roboto Mono, radius 0 (circles + data-system="pill" exempt),
 // Setup: playwright-core must be resolvable. NODE_PATH=<npm global node_modules> (Windows: separate paths with ;). CHROME_PATH or 3rd arg = Chrome exe.
 // Radius check: pseudo-elements (::before/::after) are measured against their parent box, so build circles (toggle knobs, dots) as real elements with border-radius 50%.
-// body background #080808, no light color scheme. Exit code 1 on failure.
+// body background #080808, no light color scheme, and SLOP: no emoji/pictographs, em dashes, exclamation marks,
+// lorem ipsum or placeholder copy in visible text, titles, alt, aria-label or placeholder attributes. Exit code 1 on failure.
 const { chromium } = require('playwright-core');
 const path = require('path');
 const TOKENS = ['080808','181818','202020','343434','666666','999999','d4d4d4','f5f5f2','fff8e8',
@@ -54,6 +55,8 @@ const GENERIC = ['sans-serif','monospace'];
     }
     out.css.replace(/font-family:\s*([^;}]+)/g, (_,f)=>out.fonts.push({sel:'css', ff:f}));
     try { out.cc = document.fonts.check('16px "Climate Crisis"') } catch(e){}
+    out.text = [document.title, document.body.innerText,
+      ...[...document.querySelectorAll('[alt],[aria-label],[placeholder],[title]')].map(e => [e.getAttribute('alt'), e.getAttribute('aria-label'), e.getAttribute('placeholder'), e.getAttribute('title')].filter(Boolean).join(' '))].join('\n');
     return out;
   }, { TOKENS, ALPHA_ONLY });
   await browser.close();
@@ -77,12 +80,25 @@ const GENERIC = ['sans-serif','monospace'];
   // radius
   const badRadii = data.radii.filter(r => !(r.sys || (Math.abs(r.w - r.h) < 1 && r.r >= r.w / 2 - 0.5)));
   if (badRadii.length) fails.push(['RADIUS', badRadii.slice(0, 15).map(r => r.sel + ' r=' + r.r + ' ' + r.w + 'x' + r.h)]);
+  // slop: emoji, pictographs, em dashes, exclamation marks, filler copy. Brand glyphs allowed: ↗ → ← · ×
+  const slop = [];
+  const lines = data.text.split('\n');
+  const PICTO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{2705}\u{2714}\u{2713}\u{2728}\u{2605}\u{2606}]/u;
+  const FILLER = /lorem ipsum|\bjohn doe\b|\bjane doe\b|\bacme\b|^title$|^subtitle$|^label$|^button$|\b(unlock|elevate|seamless(ly)?|supercharge|revolutioni[sz]e|game[- ]changer|effortless(ly)?|delve)\b/i;
+  for (const l of lines) {
+    const t = l.trim(); if (!t) continue;
+    if (PICTO.test(t)) slop.push('emoji/pictograph: ' + t.slice(0, 60));
+    if (t.includes('\u2014')) slop.push('em dash: ' + t.slice(0, 60));
+    if (/!/.test(t)) slop.push('exclamation mark: ' + t.slice(0, 60));
+    if (FILLER.test(t)) slop.push('filler copy: ' + t.slice(0, 60));
+  }
+  if (slop.length) fails.push(['SLOP', [...new Set(slop)].slice(0, 15)]);
   // light mode / bg
   if (/prefers-color-scheme:\s*light/.test(data.css)) fails.push(['LIGHT-MODE', ['prefers-color-scheme: light found']]);
   if (data.bodyBg !== 'rgb(8, 8, 8)') fails.push(['BODY-BG', [data.bodyBg]]);
   const n = { colors: data.colors.length, fonts: data.fonts.length, radii: data.radii.length };
   console.log(path.basename(file), '@', w, JSON.stringify(n), 'ClimateCrisisLoaded=' + data.cc);
-  const names = ['COLORS','FONTS','RADIUS','LIGHT-MODE','BODY-BG'];
+  const names = ['COLORS','FONTS','RADIUS','LIGHT-MODE','BODY-BG','SLOP'];
   for (const nme of names) { const f = fails.find(x => x[0] === nme); console.log('  ' + nme + ': ' + (f ? 'FAIL' : 'PASS')); if (f) f[1].forEach(l => console.log('     ' + l)); }
   process.exit(fails.length ? 1 : 0);
 })();
