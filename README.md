@@ -13,6 +13,18 @@ Use it to design, extend, or code Eitri screens, components, and prototypes that
 - Follows Eitri page patterns, prototype flows, and copy voice
 - Provides ready-to-use design tokens for code (JSON and CSS)
 
+## The design file
+
+The skill mirrors the Eitri Figma file: foundations, components, patterns and annotated click-through flows for 1440, 1024, 768 and 390.
+
+![Journey map](docs/images/06-flow-map.png)
+
+| | |
+|---|---|
+| ![Colors](docs/images/04-colors.png) | ![Annotation kit](docs/images/07-annotation-kit.png) |
+
+See [docs/figma-file.md](docs/figma-file.md) for every page, with screenshots and descriptions.
+
 ## Installation
 
 ### Claude Code
