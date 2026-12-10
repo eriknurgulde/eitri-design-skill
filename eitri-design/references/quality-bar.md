@@ -26,7 +26,7 @@ Vocabulary: Plan → menu · Level → roast · Task → order   Heat means: roa
 Real content: 6 drinks with real names, sizes, prices in the café's currency, pickup times
 Reuse: file has Eitri library (bootstrap run); App bottom nav, Card, Stepper, Action bar, Heat scale
 Hero per screen: see the screens table
-Visual kit: icons cup, bean, milk, steam, timer, receipt · motif roast meter · photos on featured card + detail (imagery.md)
+Visual kit: icons cup, bean, milk, steam, timer, receipt · motif roast meter · image fields on featured card + detail, object vector cup (imagery.md)
 ```
 
 **Content is the product's, never Eitri's.** A gym app says `SETS`, `RPE 8`, `PR 140 KG`; a coffee app
@@ -88,13 +88,13 @@ Target look: `assets/reference/09-flow-mobile-390.png` (real Eitri mobile screen
 
 | Screen type | Imagery |
 |---|---|
-| List / menu / catalog | Domain icon leading each row, or a square photo per card; the featured card gets a full photo; the motif (heat meter) on every item |
-| Detail / product | Full-bleed hero photo 390 x 300 with a Void scrim only under text; domain icons in the spec rows |
+| List / menu / catalog | Domain icon leading each row, or an image field per card; the featured card gets a larger field with the object vector; the motif (heat meter) on every item |
+| Detail / product | Full-width image field 4:3 (object vector inside until filled); domain icons in the spec rows |
 | Cart / review | Small square thumbnails or domain icons per line; receipt icon on the total |
 | Form / checkout | Domain icon per option card (pickup, delivery, card); motif line under the step index |
-| Success | Line illustration or the motif at large scale behind the Climate Crisis word, not a photo |
+| Success | Line illustration or the motif at large scale behind the Climate Crisis word, not an image field |
 | Error / empty | One 48-64px domain icon in Ash with one Hot-red detail; never a cartoon |
-| Home / dashboard | Domain icons on stat tiles; one photo only if it is the product |
+| Home / dashboard | Domain icons on stat tiles; image field only if the image is the product |
 
 ## 4. AI slop: banned in every output
 

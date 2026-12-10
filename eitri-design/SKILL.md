@@ -37,7 +37,7 @@ Load the reference you need:
 | File | Load when |
 |---|---|
 | `references/quality-bar.md` | **Always.** Fit the project, per-screen recipes, the AI-slop ban list, the gate |
-| `references/imagery.md` | **Always for screen work.** The per-project visual kit: custom domain icons, one motif, hero photos or illustrations, art direction, bans |
+| `references/imagery.md` | **Always for screen work.** The per-project visual kit: custom domain icons, one motif, image fields, object vectors, bans |
 | `references/mobile.md` | **Always for screen work.** App shell, safe areas, thumb zone, navigation, sheets, forms, keyboard, 320–430 widths |
 | `references/tokens.md` | Any color, theme mode, type style, spacing, radius, effect or motion value |
 | `references/components.md` | Building or placing any component (Figma sets, CSS classes, icons) |

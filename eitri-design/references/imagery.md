@@ -7,9 +7,9 @@ its own **visual kit**, made in step 0 next to the fit note and reused on every 
 |---|---|---|
 | Domain icons | 4-8 | menu rows, tabs, chips, empty states, list meta |
 | Signature motif | 1 | one recurring graphic device (heat meter, dither strip, blueprint grid) |
-| Hero imagery | 1 per key screen | featured card, detail hero, success or empty screen |
+| Image fields and object vectors | 1 per key screen | featured card, detail hero, success or empty screen |
 
-Add a 6th line to the fit note: `Visual kit: icons cup, bean, milk, steam, timer, receipt · motif roast meter · photos: featured card + detail`.
+Add a 6th line to the fit note: `Visual kit: icons cup, bean, milk, steam, timer, receipt · motif roast meter · image fields: featured card + detail · object vector cup`.
 
 ## 1. Domain icons (custom, same grammar as the set)
 
@@ -61,32 +61,24 @@ A repeating graphic that says "this product" on every screen, in the approved de
 Use the motif on at least three screens of a flow, at the same position, so it reads as identity and
 not decoration. Build it as a component. Never animate it for its own sake.
 
-## 3. Photos and illustrations
+## 3. Image fields and object vectors
 
-**Where:** featured or list card media (square 1:1 or 4:5), detail hero (full bleed, 390 x 300 on
-mobile), success or empty screens (illustration, not photo). Not behind body text.
+Imagery is of two kinds only. The skill never generates, fetches or fakes photos.
 
-**Art direction (every image, every project):** low-key; near-black background (Void); one warm side
-light from the left or right in the heat palette; subject fills the frame, square crop; grain is fine;
-no text, no logos, no hands or people unless the brief asks; same lighting across the set so they read as
-one shoot. Prompt pattern: `<subject>, studio product photo, low-key, near-black background, single warm
-orange side light, deep shadows, subtle grain, square crop, no text, no logo`.
+**Image field.** A named, sized slot where a real image goes: a frame `Image field / 1:1` (card media),
+`4:3` (detail hero), with an image fill ready to replace, Graphite 01 background, 1px Iron hairline, 0 or
+4px radius, and a mono caption chip in a corner (`PHOTO 1:1`, or the product's own `LOT 14 · ETHIOPIA`).
+Inside the empty field sits the object vector below, so the slot already reads as the product. In code it is
+an `<img>` or `background-image` with the same box. If the target has real images, fill the field with them.
 
-**Sources, in this order.** This skill does not generate images.
-1. Real assets the target already has (the codebase's images, the brand's photos). Reuse them.
-2. Photos the user supplies. Ask once which key screens need one; place them as given.
-3. Hand-drawn SVG line illustrations and the motif (below), for success, empty and onboarding screens.
-4. If there is no photo, build the card media from the motif or a large domain icon on a Graphite surface and
-   label the slot (`PHOTO · 1:1`) in the notes so the user can drop one in. Never fill the slot with a stock look-alike.
+**Object vector.** A hand-drawn SVG that describes one object of the product (a cup, a bean, a barbell, a
+helmet): line art in Silver and Ash, stroke 1.75 like the icons, square geometry, heat accent on one detail
+only, no gradients except the brand gradient, no soft shadows, drawn large (96-160px) and centred or
+cropped by the field. Same object family as the domain icons, bigger and with more detail (steam, latte
+line, bean crease). Use it for list and card media, empty states, success, onboarding.
 
-Illustration style: line art in Silver and Ash, 1.75 stroke like the icons, square geometry, heat accent
-on one element only, no gradients except the brand gradient, no fills with soft shadows.
-
-Image treatment in the UI: square corners (0 radius, or the theme's 4px), 1px Iron hairline, a bottom
-scrim from Void at 0 to 70% only when text sits on it, mono caption chip (`LOT 14 · ETHIOPIA`) in a
-corner. Fill with the image fill mode FILL; never stretch.
-
-**Review each image** at 1x before placing it: right subject, lighting matches the set, nothing cut off at the crop.
+Where: featured or list card media (1:1 or 4:5), detail hero (full width, 4:3), success or empty (object
+vector alone, no field). Not behind body text.
 
 ## 4. Bans
 
