@@ -46,15 +46,15 @@
 
   /* Type families */
   --font-display: 'Climate Crisis', 'Manrope', sans-serif;
-  --font-ui: 'Manrope', system-ui, sans-serif;
+  --font-ui: 'Manrope', sans-serif;
   --font-mono: 'Roboto Mono', ui-monospace, monospace;
 
   /* Radius & motion */
   --radius: 0px;
   --radius-round: 9999px;
   --ease: cubic-bezier(0, 0, 0.2, 1);
-  --duration-hover: 300ms;
-  --duration-fast: 200ms;
+  --duration-hover: 150ms;
+  --duration-fast: 200ms; /* cards */
 
   /* Mobile-first type & spacing (390) */
   --page-pad: 20px;
@@ -105,6 +105,13 @@
     --fs-mono: 14px;
   }
 }
+
+/* Base reset: removes browser-default colors, radii and fonts (required) */
+:root { color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+svg { fill: none; stroke: currentColor; }
 
 /* Base */
 body { background: var(--color-bg); color: var(--color-text-body); font: 400 var(--fs-body)/var(--lh-body) var(--font-ui); }

@@ -13,6 +13,18 @@ Use it to design, extend, or code Eitri screens, components, and prototypes that
 - Follows Eitri page patterns, prototype flows, and copy voice
 - Provides ready-to-use design tokens for code (JSON and CSS)
 
+## The design file
+
+The skill mirrors the Eitri Figma file: foundations, components, patterns and annotated click-through flows for 1440, 1024, 768 and 390.
+
+![Journey map](docs/images/06-flow-map.png)
+
+| | |
+|---|---|
+| ![Colors](docs/images/04-colors.png) | ![Annotation kit](docs/images/07-annotation-kit.png) |
+
+See [docs/figma-file.md](docs/figma-file.md) for every page, with screenshots and descriptions.
+
 ## Installation
 
 ### Claude Code
@@ -58,20 +70,23 @@ Let's brainstorm. <the problem>. Product: Eitri, mobile app. Feature: <feature-n
 Build the screens for features/<feature-name>/brief.md and the FigJam flowchart. File: <Figma page link>.
 ```
 
-One-time setup for arrows: copy any arrow from the FigJam flowchart and paste it into the product file (e.g. on a `_service` page). Figma design files can't create connectors from a script, so the design skill clones that one.
+Optional one-time setup for arrows: copy any arrow from the FigJam flowchart and paste it into the product file (e.g. on a `_service` page). Figma design files can't create connectors from a script, so the design skill clones that one and the arrows stay attached to the frames. Without it, the skill draws plain vector arrows.
 
 ## Structure
 
 ```
 eitri-design/
 ├── SKILL.md                         # Core rules, workflow, and checklist
+├── scripts/verify.cjs               # Token/font/radius checker for generated HTML
 ├── references/
 │   ├── tokens.md                    # Colors, gradient, type, spacing, radius, effects, motion
-│   ├── components.md                # Component anatomy, variants, and states
+│   ├── components.md                # Component anatomy and variants
+│   ├── states.md                    # State matrix as it exists in Figma, plus proposed extensions
 │   ├── layout-and-breakpoints.md    # Grids and desktop → mobile adaptation rules
 │   ├── patterns-and-voice.md        # Page patterns, flows, and copy voice
-│   ├── figma-source.md              # Styles and components in the Eitri Figma file
-│   └── arrows.md                    # Flow sections: cloning FigJam arrows between screens
+│   ├── flows-and-annotation.md      # Flow annotation: notes, arrow labels, instance-reactions rule
+│   ├── arrows.md                    # Drawing flow arrows: cloned FigJam connector or plain vectors
+│   └── figma-source.md              # Styles and components in the Eitri Figma file
 └── assets/
     ├── tokens.json                  # Design tokens
     └── tokens.css                   # CSS custom properties and base classes

@@ -1,63 +1,72 @@
-# Flow arrows in a Figma section
+# Drawing flow arrows in a Figma design file
 
-Without arrows a section reads like a gallery, not a flow. In a Figma
-design file a script can't create a connector (`figma.createConnector`
-only works in FigJam). It can only clone one that is already in the file.
+Look and legend come from `flows-and-annotation.md`: main path solid Forge Orange `#F04A16`,
+branch dashed Silver `#D4D4D4`, back dotted Steel `#666666`; orthogonal routing; an
+`Arrow label` component on every arrow with the user action. This file is only about how
+to draw them.
 
-## One-time setup (done by the person)
+A script can't create a connector in a design file (`figma.createConnector` only works in
+FigJam). There are two ways, in order of preference:
+
+1. **Clone a connector pasted from FigJam.** Connectors stay attached to frames when frames
+   move. Needs a one-time setup by the person.
+2. **Plain vectors**, as in the original Eitri flow sheets, when no connector is in the file.
+   They don't follow frames: redraw them after any layout change.
+
+## One-time setup for option 1 (done by the person)
 
 1. Open the feature's FigJam flowchart and select any arrow.
 2. Copy it (Ctrl+C / Cmd+C).
 3. Paste it into the product file on a utility page, e.g. `_service`.
 
-If no connector is found, stop and ask the person to do this. Don't
-fake arrows with lines or vectors.
+If no connector is found, ask the person once; if they'd rather not, use plain vectors.
 
 ## Rules
 
-- Every transition on the flowchart is one arrow. Its label is the same
-  as on the FigJam arrow.
-- From a screen's right edge (`RIGHT`) to the next screen's left edge (`LEFT`).
-- Moving to the next row or lane: a vertical arrow, `BOTTOM` → `TOP`.
-- Straight line (`STRAIGHT`), weight 4, arrowhead only at the end.
-- Color from the Eitri heat palette, visible on Void and on the screens:
-  - main path: Forge Orange `#F04A16` (Theme `primary`), solid;
-  - branch / alternate route: Hot Orange `#FF741C`, dashed `[6, 4]`;
-  - error route: Hot red `#D63212`, dashed `[2, 4]`.
-  Bind to the Eitri color variables/styles when the file has them.
-- Label text in Roboto Mono, uppercase is fine (`TAPPED "PAY"`).
-- An arrow never runs across screens. If there's a diagonal across a row,
-  move the screens first.
-- Layer name: `Arrow · <label>`. A clone keeps the source's name, so rename it.
-- Trap: deleting a screen deletes the arrows attached to it. Reattach the
-  arrow first (`connectorStart`, `connectorEnd`), then delete the old screen.
+- Every transition on the flowchart is one arrow, and its `Arrow label` text is the
+  flowchart's label (the user action, about 6 words max).
+- Same row: from the frame's right edge (`RIGHT`) to the next frame's left edge (`LEFT`),
+  straight. Next row or lane: `BOTTOM` → `TOP`, elbowed (90 degree) if not aligned.
+- Weight 2, arrowhead only at the end. Leave the connector's own text empty and centre an
+  `Arrow label` instance on the midpoint of the longest segment.
+- An arrow never runs across frames. If one would, move the frames first.
+- Layer name `Arrow · <label>`. A clone keeps the source's name, so rename it.
+- Trap: deleting a frame deletes the connectors attached to it. Reattach first
+  (`connectorStart`, `connectorEnd`), then delete.
 
-## Code
+## Code (option 1)
 
 ```js
-// Inputs: `section` = the feature's SectionNode; `from`, `to` = the two screen frames.
-// source: an arrow pasted from FigJam into this file
+// Inputs: `section` = the feature's SectionNode; `from`, `to` = the two frames;
+// `kind` = 'main' | 'branch' | 'back'; `label` = the flowchart's transition label.
 let src = null;
 for (const p of figma.root.children) {
   await p.loadAsync();
   src = p.findAllWithCriteria({ types: ['CONNECTOR'] })[0];
   if (src) break;
 }
-if (!src) throw new Error('No arrow: paste one from FigJam');
+if (!src) throw new Error('No connector: paste one from FigJam, or draw plain vectors');
+
+const hex = h => ({ r: parseInt(h.slice(1, 3), 16) / 255, g: parseInt(h.slice(3, 5), 16) / 255, b: parseInt(h.slice(5, 7), 16) / 255 });
+const style = {
+  main:   { color: '#F04A16', dash: [] },     // Forge Orange, solid
+  branch: { color: '#D4D4D4', dash: [6, 4] }, // Silver, dashed
+  back:   { color: '#666666', dash: [2, 4] }, // Steel, dotted
+}[kind];
 
 const a = src.clone();
 section.appendChild(a);
-a.connectorStart = { endpointNodeId: from.id, magnet: 'RIGHT' };
-a.connectorEnd   = { endpointNodeId: to.id,   magnet: 'LEFT' };
-a.connectorLineType = 'STRAIGHT';
+const sameRow = Math.abs(from.y - to.y) < 1;
+a.connectorStart = { endpointNodeId: from.id, magnet: sameRow ? 'RIGHT' : 'BOTTOM' };
+a.connectorEnd   = { endpointNodeId: to.id,   magnet: sameRow ? 'LEFT' : 'TOP' };
+a.connectorLineType = sameRow ? 'STRAIGHT' : 'ELBOWED';
 a.connectorStartStrokeCap = 'NONE';
 a.connectorEndStrokeCap = 'ARROW_LINES';
-a.strokeWeight = 4;
-a.strokes = [{ type: 'SOLID', color: { r: 0xF0 / 255, g: 0x4A / 255, b: 0x16 / 255 } }]; // Forge Orange
-a.dashPattern = []; // branch: [6, 4] + Hot Orange; error: [2, 4] + Hot red
-const font = { family: 'Roboto Mono', style: 'Medium' };
-await figma.loadFontAsync(font);
-a.text.fontName = font;
-a.text.characters = 'tapped Pay';
-a.name = 'Arrow · tapped Pay';
+a.strokeWeight = 2;
+a.strokes = [{ type: 'SOLID', color: hex(style.color) }];
+a.dashPattern = style.dash;
+await figma.loadFontAsync(a.text.fontName);
+a.text.characters = '';
+a.name = `Arrow · ${label}`;
+// Then place an `Arrow label` instance with `label` on the midpoint of the longest segment.
 ```

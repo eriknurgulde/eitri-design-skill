@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eitri / Button states</title>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Manrope:wght@400;500;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#080808;--g00:#181818;--g01:#202020;--iron:#343434;--steel:#666666;--ash:#999999;--silver:#d4d4d4;--white:#f5f5f2;--forge-red:#a51d0b;--hot-red:#d63212;--orange:#f04a16;--hot-orange:#ff741c;--core:#fff1c2}
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;border-radius:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+body{background:var(--void);color:var(--silver);font:400 14px/20px "Manrope",sans-serif;padding:64px 80px}
+.idx{font:500 14px/20px "Roboto Mono",monospace;text-transform:uppercase;color:var(--orange)}
+h1{margin:8px 0 8px;font:800 40px/48px "Manrope",sans-serif;text-transform:uppercase;color:var(--white)}
+.sub{max-width:640px;color:var(--silver);margin-bottom:40px}
+table{border-collapse:collapse;width:100%;background:var(--g00);border:1px solid var(--iron)}
+th{font:500 12px/16px "Roboto Mono",monospace;text-transform:uppercase;color:var(--ash);text-align:left;padding:16px 20px;border-bottom:1px solid var(--iron)}
+td{padding:24px 20px;border-bottom:1px solid var(--iron);vertical-align:middle}
+td.rowname{font:500 12px/16px "Roboto Mono",monospace;text-transform:uppercase;color:var(--orange);width:140px}
+.note{margin-top:24px;padding:16px;background:var(--g00);border:1px solid var(--iron);max-width:480px}
+.note b{display:block;margin-bottom:4px;font:500 12px/16px "Roboto Mono",monospace;text-transform:uppercase;color:var(--orange);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;font:700 16px/20px "Manrope",sans-serif;cursor:pointer;transition:background 300ms cubic-bezier(0,0,.2,1)}
+.btn svg{width:20px;height:20px;stroke:var(--core);fill:none;stroke-width:2}
+.btn:focus-visible,.btn.is-focus{outline:2px solid var(--core);outline-offset:2px}
+.btn--primary{background:var(--orange);color:var(--white)}
+.btn--primary:hover,.btn--primary.is-hover{background:var(--hot-orange)}
+.btn--primary:active,.btn--primary.is-pressed{background:var(--forge-red)}
+.btn--secondary{background:var(--ash);color:var(--iron)}
+.btn--secondary:hover,.btn--secondary.is-hover{background:var(--silver)}
+.btn--secondary:active,.btn--secondary.is-pressed{background:var(--steel)}
+.btn--outline{background:transparent;color:var(--silver);box-shadow:inset 0 0 0 1px var(--steel)}
+.btn--outline:hover,.btn--outline.is-hover{background:var(--g01);box-shadow:inset 0 0 0 1px var(--forge-red)}
+.btn--outline:active,.btn--outline.is-pressed{background:var(--g00)}
+.btn:disabled,.btn.is-disabled{background:var(--iron);color:var(--steel);box-shadow:none;cursor:not-allowed}
+.btn.is-loading{pointer-events:none;font:500 14px/20px "Roboto Mono",monospace;text-transform:uppercase}
+.btn--outline.is-loading{color:var(--silver)}
+</style></head><body>
+<p class="idx">Components / Button</p>
+<h1>Button states</h1>
+<p class="sub">Primary, Secondary and Outline across Default, Hover, Pressed, Focus, Disabled and Loading. Primary matches the Figma CTA; Secondary, Outline, Focus and Loading are proposed, built from tokens.</p>
+<table>
+  <thead><tr><th>Variant</th><th>Default</th><th>Hover</th><th>Pressed</th><th>Focus</th><th>Disabled</th><th>Loading</th></tr></thead>
+  <tbody>
+  <tr><td class="rowname">Primary</td>
+    <td><button class="btn btn--primary">Continue <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button></td>
+    <td><button class="btn btn--primary is-hover">Continue <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button></td>
+    <td><button class="btn btn--primary is-pressed">Continue <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button></td>
+    <td><button class="btn btn--primary is-focus">Continue <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button></td>
+    <td><button class="btn btn--primary" disabled>Continue</button></td>
+    <td><button class="btn btn--primary is-loading">Loading_</button></td></tr>
+  <tr><td class="rowname">Secondary</td>
+    <td><button class="btn btn--secondary">Explore projects</button></td>
+    <td><button class="btn btn--secondary is-hover">Explore projects</button></td>
+    <td><button class="btn btn--secondary is-pressed">Explore projects</button></td>
+    <td><button class="btn btn--secondary is-focus">Explore projects</button></td>
+    <td><button class="btn btn--secondary" disabled>Explore projects</button></td>
+    <td><button class="btn btn--secondary is-loading">Loading_</button></td></tr>
+  <tr><td class="rowname">Outline</td>
+    <td><button class="btn btn--outline">Sign in</button></td>
+    <td><button class="btn btn--outline is-hover">Sign in</button></td>
+    <td><button class="btn btn--outline is-pressed">Sign in</button></td>
+    <td><button class="btn btn--outline is-focus">Sign in</button></td>
+    <td><button class="btn btn--outline" disabled>Sign in</button></td>
+    <td><button class="btn btn--outline is-loading">Loading_</button></td></tr>
+  </tbody>
+</table>
+<div class="note"><b>Focus / loading</b>Proposed states, not in the Figma file. Built from Core Glow, Forge Orange and Roboto Mono tokens only.</div>
+</body></html>
