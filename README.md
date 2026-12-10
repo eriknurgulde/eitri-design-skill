@@ -20,6 +20,7 @@ Use it to design, extend, or code Eitri screens, components, and prototypes that
 ```bash
 git clone https://github.com/eriknurgulde/eitri-design-skill.git
 cp -r eitri-design-skill/eitri-design ~/.claude/skills/
+cp -r eitri-design-skill/eitri-product-brainstorm ~/.claude/skills/
 ```
 
 To use it in a single project, copy the folder into `<project>/.claude/skills/` instead.
@@ -45,6 +46,20 @@ Add a Mentor page to the Eitri prototype at all four breakpoints.
 Create an Eitri-style empty state for the My Work page.
 ```
 
+## From idea to layout
+
+The repo ships two skills that work as a pair:
+
+- **eitri-product-brainstorm** thinks about the product and doesn't draw screens. It asks one question at a time, then writes `features/<feature>/brief.md` and a FigJam flowchart of screens with codes (`A1`, `A2`, `B1`).
+- **eitri-design** draws screens and doesn't invent the product. It reads the brief and the flowchart and lays the screens out as one Figma section: lanes top to bottom, screens left to right, labeled arrows between them.
+
+```
+Let's brainstorm. <the problem>. Product: Eitri, mobile app. Feature: <feature-name>.
+Build the screens for features/<feature-name>/brief.md and the FigJam flowchart. File: <Figma page link>.
+```
+
+One-time setup for arrows: copy any arrow from the FigJam flowchart and paste it into the product file (e.g. on a `_service` page). Figma design files can't create connectors from a script, so the design skill clones that one.
+
 ## Structure
 
 ```
@@ -55,8 +70,15 @@ eitri-design/
 │   ├── components.md                # Component anatomy, variants, and states
 │   ├── layout-and-breakpoints.md    # Grids and desktop → mobile adaptation rules
 │   ├── patterns-and-voice.md        # Page patterns, flows, and copy voice
-│   └── figma-source.md              # Styles and components in the Eitri Figma file
+│   ├── figma-source.md              # Styles and components in the Eitri Figma file
+│   └── arrows.md                    # Flow sections: cloning FigJam arrows between screens
 └── assets/
     ├── tokens.json                  # Design tokens
     └── tokens.css                   # CSS custom properties and base classes
+
+eitri-product-brainstorm/
+├── SKILL.md                         # Idea → brief → FigJam flowchart
+└── references/
+    ├── brief-template.md            # features/<feature>/brief.md template
+    └── flow-rules.md                # Mermaid flowchart rules for FigJam
 ```

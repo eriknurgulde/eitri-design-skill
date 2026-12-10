@@ -1,6 +1,6 @@
 ---
 name: eitri-design
-description: Design in the visual language of Eitri, a dark, industrial "learn by doing" career platform (heat palette on near-black, Climate Crisis display type, Manrope UI type, Roboto Mono labels, square corners). Use whenever you are asked to design, mock up, extend, or code any Eitri screen, component, landing page, marketing asset, or prototype, in Figma, HTML/CSS, React, or any other medium, for desktop (1440), laptop (1024), tablet (768), or mobile (390).
+description: v1.1.0 — Design in the visual language of Eitri, a dark, industrial "learn by doing" career platform (heat palette on near-black, Climate Crisis display type, Manrope UI type, Roboto Mono labels, square corners). Use whenever you are asked to design, mock up, extend, or code any Eitri screen, component, landing page, marketing asset, or prototype, in Figma, HTML/CSS, React, or any other medium, for desktop (1440), laptop (1024), tablet (768), or mobile (390). Also lays out a feature's flow as a Figma section from a brief and FigJam flowchart (lanes, labeled arrows).
 ---
 
 # Eitri Design Skill
@@ -16,6 +16,7 @@ Use this file for the rules you must always follow. Load the reference files as 
 | `references/layout-and-breakpoints.md` | Laying out a page or adapting it to 1440 / 1024 / 768 / 390 |
 | `references/patterns-and-voice.md` | Composing page sections, writing copy, or designing flows and interactions |
 | `references/figma-source.md` | Working directly in the Eitri Figma file (node IDs, pages, styles) |
+| `references/arrows.md` | Laying out a feature flow section in Figma: cloning FigJam arrows between screens |
 | `assets/tokens.json`, `assets/tokens.css` | Implementing in code, or importing tokens into a design tool |
 
 ## Non-negotiable rules
@@ -55,3 +56,26 @@ Use this file for the rules you must always follow. Load the reference files as 
 - [ ] Hover/press states present on interactive elements (laptop/desktop)
 - [ ] Mobile/tablet frames include status bar, home indicator, and fixed bottom nav or action bar
 - [ ] Copy is concise, practical, and in the Eitri voice
+
+## Laying out screens: section, lanes, arrows
+
+Before building a feature's screens, read `features/<feature>/brief.md` and the FigJam
+flowchart linked in the brief (get_figjam). Take screens, codes, labels and transitions
+from there. No brief or flowchart: ask to run `eitri-product-brainstorm`; don't build
+from a feature name alone.
+
+1. One feature, one section on the Void background: "<Area> — flows".
+2. Section header: **Section header** component (Desktop size), x 100, y 40, Lead = one line of description.
+3. Lanes top to bottom along the user's path. One flowchart frame is one lane. Inside a lane, screens left to right by step.
+4. A branch is its own row under the screen where it starts; the branch's first screen is in the next column.
+5. The next lane starts under the last screen of the previous one, the row shifted right.
+6. Lane title: **Section header**, Index = lane letter in mono (`A /`), Heading = lane name, 190 px above the screens, as wide as a screen.
+7. Screen label: Roboto Mono uppercase "<code> · <name>" (Forge Orange) and Manrope Silver "When: <user action>". Bottom edge 18 px above the screen.
+8. Note: **Toast** Type=Info (Error type for error routes), to the right of the screen, gap 32, width 320; several stack 12 apart. What matters and why. No open questions on screens: they stay in the brief.
+9. Eitri is dark only: one frame per screen, no light pair. Notes sit in the free space to the right.
+10. Mobile 390 × 844 (build first), column step 1100. Tablet 768 × 1024, step 1600. Laptop 1024 × 768 and Desktop 1440 × 1024, step 3400. Row step: tallest screen in the row + 600. One section per breakpoint, never link across breakpoints.
+11. Frame name: "<Area> / <code> · <name> · <width>", e.g. `Coffee / B2 · Payment · 390`.
+12. Arrows are only clones of the arrow pasted from FigJam, see `references/arrows.md`. Each transition on the flowchart is one arrow labeled with the action. Layout first, arrows after.
+13. Data is consistent across all screens (same item, same price). Placeholders like "Title" are a mistake.
+14. Added or removed a screen: renumber the codes along the path with no gaps, fix the labels, "When:" lines and arrows.
+15. Before handing off, screenshot the section: arrows don't cross screens, labels don't overlap, every flowchart node is in the section.
