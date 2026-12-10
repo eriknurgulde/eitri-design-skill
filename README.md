@@ -32,6 +32,7 @@ See [docs/figma-file.md](docs/figma-file.md) for every page, with screenshots an
 ```bash
 git clone https://github.com/eriknurgulde/eitri-design-skill.git
 cp -r eitri-design-skill/eitri-design ~/.claude/skills/
+cp -r eitri-design-skill/eitri-product-brainstorm ~/.claude/skills/
 ```
 
 To use it in a single project, copy the folder into `<project>/.claude/skills/` instead.
@@ -39,8 +40,8 @@ To use it in a single project, copy the folder into `<project>/.claude/skills/` 
 ### Claude.ai
 
 1. Download or clone this repository.
-2. Zip the `eitri-design` folder.
-3. Go to **Settings → Capabilities → Skills** and upload the zip.
+2. Zip the `eitri-design` folder, and separately the `eitri-product-brainstorm` folder.
+3. Go to **Settings → Capabilities → Skills** and upload each zip.
 
 ### Other agents
 
@@ -57,6 +58,20 @@ Add a Mentor page to the Eitri prototype at all four breakpoints.
 Create an Eitri-style empty state for the My Work page.
 ```
 
+## From idea to layout
+
+The repo ships two skills that work as a pair:
+
+- **eitri-product-brainstorm** thinks about the product and doesn't draw screens. It asks one question at a time, then writes `features/<feature>/brief.md` and a FigJam flowchart of screens with codes (`A1`, `A2`, `B1`).
+- **eitri-design** draws screens and doesn't invent the product. It reads the brief and the flowchart and lays the screens out as one Figma section: lanes top to bottom, screens left to right, labeled arrows between them.
+
+```
+Let's brainstorm. <the problem>. Product: Eitri, mobile app. Feature: <feature-name>.
+Build the screens for features/<feature-name>/brief.md and the FigJam flowchart. File: <Figma page link>.
+```
+
+Optional one-time setup for arrows: copy any arrow from the FigJam flowchart and paste it into the product file (e.g. on a `_service` page). Figma design files can't create connectors from a script, so the design skill clones that one and the arrows stay attached to the frames. Without it, the skill draws plain vector arrows.
+
 ## Structure
 
 ```
@@ -70,8 +85,15 @@ eitri-design/
 │   ├── layout-and-breakpoints.md    # Grids and desktop → mobile adaptation rules
 │   ├── patterns-and-voice.md        # Page patterns, flows, and copy voice
 │   ├── flows-and-annotation.md      # Flow annotation: notes, arrow labels, instance-reactions rule
+│   ├── arrows.md                    # Drawing flow arrows: cloned FigJam connector or plain vectors
 │   └── figma-source.md              # Styles and components in the Eitri Figma file
 └── assets/
     ├── tokens.json                  # Design tokens
     └── tokens.css                   # CSS custom properties and base classes
+
+eitri-product-brainstorm/
+├── SKILL.md                         # Idea → brief → FigJam flowchart
+└── references/
+    ├── brief-template.md            # features/<feature>/brief.md template
+    └── flow-rules.md                # Mermaid flowchart rules for FigJam
 ```

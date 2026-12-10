@@ -1,6 +1,6 @@
 ---
 name: eitri-design
-description: Design or code anything in the Eitri visual language (dark industrial "learn by doing" career platform; near-black #080808, heat palette Ember to Core Glow, Climate Crisis + Manrope + Roboto Mono, 0px radius, no light mode). Use for any Eitri screen, component, state sheet, landing/auth/onboarding/pricing/workspace page, marketing asset, prototype flow or flow annotation, in Figma, HTML/CSS, React or other media, at 1440, 1024, 768 or 390. Trigger on "Eitri", "forge/heat palette UI", or edits to existing Eitri designs.
+description: 'v1.1.0 — Design or code anything in the Eitri visual language (dark industrial "learn by doing" career platform; near-black #080808, heat palette Ember to Core Glow, Climate Crisis + Manrope + Roboto Mono, 0px radius, no light mode). Use for any Eitri screen, component, state sheet, landing/auth/onboarding/pricing/workspace page, marketing asset, prototype flow or flow annotation, in Figma, HTML/CSS, React or other media, at 1440, 1024, 768 or 390. Trigger on "Eitri", "forge/heat palette UI", or edits to existing Eitri designs. Also lays out a feature''s screens as a Figma flow section from a brief and FigJam flowchart.'
 ---
 
 # Eitri Design Skill
@@ -16,6 +16,7 @@ Always follow this file. Load references only as needed:
 | `references/states.md` | Building or documenting interactive states (matrix with exact token values) |
 | `references/layout-and-breakpoints.md` | Layout, grids, adapting 1440 / 1024 / 768 / 390 |
 | `references/flows-and-annotation.md` | Prototype flows, swimlanes, step badges, notes, arrow labels, instance-reactions rule |
+| `references/arrows.md` | Drawing flow arrows: cloning a connector pasted from FigJam, or plain vectors |
 | `references/patterns-and-voice.md` | Page sections, product flows, copy |
 | `references/figma-source.md` | Working in the Eitri Figma file (pages, component sets, styles) |
 | `assets/tokens.css`, `assets/tokens.json` | Implementing in code or importing tokens |
@@ -102,7 +103,7 @@ Each breakpoint is its own self-contained flow (no links across breakpoints). Co
 
 ## Flow and annotation (summary)
 
-Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding, Workspace) per breakpoint, frames left to right in step order; **numbered step badges** (circle, Graphite 01 fill, 3px heat ring, Roboto Mono number) above each frame; exactly **one note** (`Kind=Screen`) under every frame saying what the screen is; **arrow labels** (the `Arrow label` component) on the arrows with the user action; arrows are plain vectors, not FigJam connectors: orange solid = main path, silver dashed = branch, grey dotted = back. Annotation sheets are dark, square and tokenized like everything else. Spec: `references/flows-and-annotation.md`.
+Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding, Workspace) per breakpoint, frames left to right in step order; **numbered step badges** (circle, Graphite 01 fill, 3px heat ring, Roboto Mono number) above each frame; exactly **one note** (`Kind=Screen`) under every frame saying what the screen is; **arrow labels** (the `Arrow label` component) on the arrows with the user action; arrows are plain vectors or clones of a connector pasted from FigJam (`references/arrows.md`), never new connectors: orange solid = main path, silver dashed = branch, grey dotted = back. Annotation sheets are dark, square and tokenized like everything else. Spec: `references/flows-and-annotation.md`.
 
 ## Anti-patterns (reject on sight)
 
@@ -132,3 +133,27 @@ Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding
 - [ ] Tap targets ≥ 44, mobile inputs 16px; mobile/tablet frames have status bar, home indicator, bottom nav or action bar
 - [ ] Primary CTA is Forge Orange with a trailing ↗ (Core Glow) on forward moves
 - [ ] Copy short and imperative; flow docs have swimlanes, numbered badges, one Screen note per frame, arrow labels, legend
+
+## Laying out a feature: brief, flowchart, section
+
+Use this when building a feature's screens from `eitri-product-brainstorm` output. It applies
+`references/flows-and-annotation.md` to one feature; where they differ, that file wins on look,
+this section wins on what to build and in which order.
+
+Before building, read `features/<feature>/brief.md` and the FigJam flowchart linked in the brief
+(get_figjam). Take screens, codes, labels and transitions from there. No brief or flowchart: ask to
+run `eitri-product-brainstorm`; don't build from a feature name alone.
+
+1. One feature, one Figma section per breakpoint, on Void: "<Area> — flows · <width>". Build 390 first.
+2. Section title top left (x 100, y 40): Manrope ExtraBold uppercase, one line of description in Manrope Silver, breakpoint tag, arrow legend top right.
+3. One lane per flowchart frame, top to bottom along the user's path. Lane header as in `flows-and-annotation.md`, with the lane letter: `A / PICK A DRINK`. Screens left to right by step.
+4. A branch is its own row under the screen where it starts; its first screen sits in the next column. The next lane starts under the last screen of the previous one, shifted right.
+5. Every flowchart rectangle is one frame; diamonds, ovals and parallelograms are not frames. Eitri is dark only: one frame per screen, no light copy.
+6. Frame name `<Area> / <code> · <name> / <width>` (e.g. `Coffee / B2 · Payment / 390`); states add `/ <State>`. Frame label below the frame in Roboto Mono Ash.
+7. Step badge on every frame; the number is the step in its lane, matching the code (B2 → 2). `START` tag on the first frame of each lane.
+8. Exactly one `Note` (`Kind=Screen`) under every frame. Title `<code> / <NAME>` in mono; body (max 3 lines): `When: <user action>` and what matters on the screen and why. Open questions stay in the brief, never on screens.
+9. Grid: 390 × 844 screens, column step 1100; 768 × 1024, step 1600; 1024 × 768 and 1440 × 1024, step 3400. Row step: tallest frame in the row + 600 (room for the label, note and the arrow down).
+10. One arrow per flowchart transition, styled per the legend (main path solid Forge Orange, branch dashed Silver, back dotted grey), with an `Arrow label` carrying the flowchart's label. How to draw them: `references/arrows.md`. Layout first, arrows after.
+11. Data is consistent across all screens (same item, same price). Placeholders like "Title" are a mistake.
+12. Added or removed a screen: renumber codes along the path with no gaps, and fix frame names, badges, notes, arrows and labels.
+13. Before handing off, screenshot the section: arrows don't cross frames, labels don't overlap, every flowchart node is in the section and every frame is in the flowchart.

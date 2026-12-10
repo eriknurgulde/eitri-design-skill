@@ -24,7 +24,7 @@ How to document prototype flows so a developer or reviewer can follow each journ
 
 ## Arrows and trigger labels
 
-Arrows are **plain vectors**, not FigJam connectors (design files cannot create connectors through the API). They are drawn and moved by hand.
+Arrows are **plain vectors**, not new connectors (design files cannot create connectors through the API). They are drawn and moved by hand. Exception: when a connector pasted from FigJam is in the file, clone it so arrows stay attached to frames; same look as below. How: `arrows.md`.
 
 | Type | Line | Color | Meaning |
 |---|---|---|---|
