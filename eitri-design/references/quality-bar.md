@@ -186,5 +186,5 @@ hand-built; rebuild it from components.
 | 7 | Slop | any item from section 4 | | none |
 | 8 | Imagery | none: text, cards and stock icons only | generic: stock icons or an image that could belong to any product | product-specific: custom domain icons, the project motif, on-brand imagery |
 
-Report the scores in one line per screen when handing off (`B2 · Payment 2 2 2 2 1 2 2`), with what you
+Report the scores in one line per screen when handing off (`B2 · Payment 2 2 2 2 1 2 2 2`), with what you
 changed for any line that started below 2.
