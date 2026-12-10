@@ -35,6 +35,7 @@ fake arrows with lines or vectors.
 ## Code
 
 ```js
+// Inputs: `section` = the feature's SectionNode; `from`, `to` = the two screen frames.
 // source: an arrow pasted from FigJam into this file
 let src = null;
 for (const p of figma.root.children) {
@@ -53,7 +54,10 @@ a.connectorStartStrokeCap = 'NONE';
 a.connectorEndStrokeCap = 'ARROW_LINES';
 a.strokeWeight = 4;
 a.strokes = [{ type: 'SOLID', color: { r: 0xF0 / 255, g: 0x4A / 255, b: 0x16 / 255 } }]; // Forge Orange
-await figma.loadFontAsync(a.text.fontName);
+a.dashPattern = []; // branch: [6, 4] + Hot Orange; error: [2, 4] + Hot red
+const font = { family: 'Roboto Mono', style: 'Medium' };
+await figma.loadFontAsync(font);
+a.text.fontName = font;
 a.text.characters = 'tapped Pay';
 a.name = 'Arrow · tapped Pay';
 ```

@@ -72,6 +72,7 @@ from a feature name alone.
 6. Lane title: **Section header**, Index = lane letter in mono (`A /`), Heading = lane name, 190 px above the screens, as wide as a screen.
 7. Screen label: Roboto Mono uppercase "<code> · <name>" (Forge Orange) and Manrope Silver "When: <user action>". Bottom edge 18 px above the screen.
 8. Note: **Toast** Type=Info (Error type for error routes), to the right of the screen, gap 32, width 320; several stack 12 apart. What matters and why. No open questions on screens: they stay in the brief.
+   If the file has no Section header or Toast component yet, build labels and notes from Eitri text styles and tokens (Roboto Mono uppercase label, Manrope body, Graphite 00 note card with a 1px Iron border, square corners). Never use off-system fonts or colors.
 9. Eitri is dark only: one frame per screen, no light pair. Notes sit in the free space to the right.
 10. Mobile 390 × 844 (build first), column step 1100. Tablet 768 × 1024, step 1600. Laptop 1024 × 768 and Desktop 1440 × 1024, step 3400. Row step: tallest screen in the row + 600. One section per breakpoint, never link across breakpoints.
 11. Frame name: "<Area> / <code> · <name> · <width>", e.g. `Coffee / B2 · Payment · 390`.

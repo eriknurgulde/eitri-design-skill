@@ -28,8 +28,8 @@ To use it in a single project, copy the folder into `<project>/.claude/skills/` 
 ### Claude.ai
 
 1. Download or clone this repository.
-2. Zip the `eitri-design` folder.
-3. Go to **Settings → Capabilities → Skills** and upload the zip.
+2. Zip the `eitri-design` folder, and separately the `eitri-product-brainstorm` folder.
+3. Go to **Settings → Capabilities → Skills** and upload each zip.
 
 ### Other agents
 

@@ -27,7 +27,7 @@ load the figma-generate-diagram skill from the Figma plugin.
 | Diamond | a condition or system decision, not a screen | `paid{"Payment OK?"}` |
 | Parallelogram | an outside event: push, SMS, email | `push[/Push: coffee is ready/]` |
 | Frame | a lane: one flow | `subgraph laneA ["A · Pick a drink"]` |
-| Labeled arrow | a user action | `a1 -->|"picked a cappuccino"| a2` |
+| Labeled arrow | a user action | `a1 -->\|"picked a cappuccino"\| a2` |
 
 A diamond is not a screen: if it gets a code, the design skill will try
 to draw a screen for it. Only rectangles get codes.
