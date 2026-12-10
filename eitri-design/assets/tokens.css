@@ -46,7 +46,7 @@
 
   /* Type families */
   --font-display: 'Climate Crisis', 'Manrope', sans-serif;
-  --font-ui: 'Manrope', system-ui, sans-serif;
+  --font-ui: 'Manrope', sans-serif;
   --font-mono: 'Roboto Mono', ui-monospace, monospace;
 
   /* Radius & motion */

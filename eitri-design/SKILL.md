@@ -47,7 +47,7 @@ Figma styles `Neutrals/…` and `Heat Palette/…`. In HTML use these hex values
 
 **Gradient** `Heat Palette/Gradient - Ember → Core Glow`: all nine heat hexes in the order above, linear, evenly spaced. Always whole, never segmented.
 
-**Allowed derivations**: a token color at reduced alpha (glows, scrims, tints, e.g. `rgba(240,74,22,.2)`); a black scrim `rgba(0,0,0,.5)`; the auth glass panel fill `#636363` at 27% (the single non-token value in the Figma file). Pure `#fff` / `#000` as solid colors are forbidden. Status-bar chrome may use Inter Semi Bold (system chrome only).
+**Allowed derivations**: a token color at reduced alpha (glows, scrims, tints, e.g. `rgba(240,74,22,.2)`); a black scrim `rgba(0,0,0,.5)`; the auth glass panel fill `#636363` at 27% (the single non-token value in the Figma file). Pure `#fff` / `#000` as solid colors are forbidden. Status-bar text in code uses Manrope SemiBold (Inter exists only in the Figma status-bar component; the verifier rejects it).
 
 ## Fonts (three, each with one job)
 

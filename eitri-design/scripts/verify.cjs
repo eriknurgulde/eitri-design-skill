@@ -1,6 +1,8 @@
 // Eitri compliance check for HTML output.
 // Usage: NODE_PATH=<dir with playwright-core> node verify.cjs <file.html> <viewportWidth> [chrome-path]
 // Checks: colors in token list, fonts only Climate Crisis / Manrope / Roboto Mono, radius 0 (circles + data-system="pill" exempt),
+// Setup: playwright-core must be resolvable. NODE_PATH=<npm global node_modules> (Windows: separate paths with ;). CHROME_PATH or 3rd arg = Chrome exe.
+// Radius check: pseudo-elements (::before/::after) are measured against their parent box, so build circles (toggle knobs, dots) as real elements with border-radius 50%.
 // body background #080808, no light color scheme. Exit code 1 on failure.
 const { chromium } = require('playwright-core');
 const path = require('path');

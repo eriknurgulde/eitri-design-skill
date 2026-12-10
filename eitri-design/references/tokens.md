@@ -57,7 +57,7 @@ Always use it whole and continuous (timelines, progress glows, plan highlights).
 
 ## Typography
 
-Fonts: **Climate Crisis** (display), **Manrope** (UI, weights 400/500/700/800), **Roboto Mono** (labels, 400/500). Status bar only: Inter Semi Bold.
+Fonts: **Climate Crisis** (display), **Manrope** (UI, weights 400/500/700/800), **Roboto Mono** (labels, 400/500). Status bar in Figma uses Inter Semi Bold; in code use Manrope SemiBold.
 
 ### Desktop 1440 (`Text Font/…`, `Button Font/…`)
 

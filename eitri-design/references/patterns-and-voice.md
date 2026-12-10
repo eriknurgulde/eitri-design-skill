@@ -49,3 +49,6 @@ Progress header; Climate Crisis question (`WHERE ARE YOU STARTING FROM?`); one-l
 - **Honest and encouraging**, never hype: "No need to know everything already." "You can pause anytime — progress is saved automatically."
 - **Uppercase** for headings and labels; sentence case for body, buttons, and field labels.
 - Examples: "Enter the workspace", "Set up my workspace", "Start building", "Explore projects", "Submit task", "Choose Pro".
+
+## Danger zone (proposed, derived from tokens, not in Figma)
+Block on `#181818` with a 1px `#a51d0b` (Forge Red) border, square corners. Title in mono caps `#d63212`. Log out = secondary button (Graphite border). Delete account = filled `#d63212` button with `#f5f5f2` text, confirms through the Action sheet. Desktop/laptop: buttons side by side; mobile: stacked, 44px tall.
