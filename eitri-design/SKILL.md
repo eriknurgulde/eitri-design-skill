@@ -37,6 +37,7 @@ Load the reference you need:
 | File | Load when |
 |---|---|
 | `references/quality-bar.md` | **Always.** Fit the project, per-screen recipes, the AI-slop ban list, the gate |
+| `references/imagery.md` | **Always for screen work.** The per-project visual kit: custom domain icons, one motif, hero photos or illustrations, art direction, bans |
 | `references/mobile.md` | **Always for screen work.** App shell, safe areas, thumb zone, navigation, sheets, forms, keyboard, 320–430 widths |
 | `references/tokens.md` | Any color, theme mode, type style, spacing, radius, effect or motion value |
 | `references/components.md` | Building or placing any component (Figma sets, CSS classes, icons) |
@@ -103,7 +104,7 @@ In code, `font-family` lists name only these three, optionally followed by the g
 9. **Touch first.** Tap targets ≥ 44×44 (48 for primary mobile controls, 52 for the main CTA), ≥ 8px apart, inputs 16px text, primary actions in the bottom third (thumb zone).
 10. **Every interactive element has states.** Mobile/tablet: Default → Pressed (and Active/Selected where relevant). Desktop/laptop add Hover (smart animate ease-out 150ms; cards 200ms). Focus ring (proposed): 2px Core Glow outline, 2px offset. Nothing hover-only.
 11. **Copy is short, direct, about real work.** Imperative headlines ≤ 6 words, body ≤ 2 sentences, buttons 1–3 words + ↗ for forward moves.
-12. **Fit the product, look designed, no slop.** Read the target file or codebase first and reuse what it has; fill screens with the product's real content; give every screen one hero, one primary action and one visual moment; never use emoji, hype words or template layouts. Spec and gate: `references/quality-bar.md`.
+12. **Fit the product, look designed, no slop.** Read the target file or codebase first and reuse what it has; fill screens with the product's real content; give every screen one hero, one primary action and one visual moment; give each project its own icons, motif and imagery (`references/imagery.md`); never use emoji, hype words or template layouts. Spec and gate: `references/quality-bar.md`.
 
 ## Component state matrix
 
@@ -153,7 +154,7 @@ Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding
 
 ## Workflow
 
-0. **Fit the project.** Read the target first: the Figma file's libraries and existing screens, or the codebase's components, tokens, routes and data; the brief if there is one. Pick the domain row in `use-cases.md`. Write the 5-line fit note from `quality-bar.md` (product, vocabulary, what heat means, real content, what you reuse).
+0. **Fit the project.** Read the target first: the Figma file's libraries and existing screens, or the codebase's components, tokens, routes and data; the brief if there is one. Pick the domain row in `use-cases.md`. Write the fit note from `quality-bar.md` (product, vocabulary, what heat means, real content, what you reuse, visual kit). Make the visual kit from `imagery.md`: 4-8 custom domain icons, one signature motif, hero images for key screens.
 1. **Frame the mobile screen.** 390×844 app frame: Status bar (47) → Top app bar (56) or Large-title bar → scrolling content (20px sides) → fixed App bottom nav (85) **or** Action bar (wizards, forms, detail, checkout) → Home indicator (34). See `mobile.md` for which shell each screen type uses.
 2. **Pick the theme, pattern and recipe.** Eitri = Forge; other products take the Theme mode from `use-cases.md`. Page pattern from `patterns-and-voice.md`; per-screen recipe (hero, primary action, key content, visual moment) from `quality-bar.md`.
 3. **Compose from components** (`components.md`). Reuse the target's own components first. In Figma, if the file has no Eitri components yet, run the bootstrap scripts first (`figma-source.md`). Build new parts only from tokens and the same anatomy. No screen is built from bare text rows.

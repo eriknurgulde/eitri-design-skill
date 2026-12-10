@@ -18,7 +18,7 @@ first minutes reading, not drawing.
 | A brief (`features/<feature>/brief.md`) | Problem, screens table, rules, the FigJam flowchart | Codes, names, transitions, the Hero / Primary action / Visual moment columns |
 | Only a prompt | The product name and domain | Pick the domain row in `use-cases.md`; ask one question if the domain is unclear |
 
-**Write a 5-line fit note** (in your reply or the brief, not on the canvas) before building:
+**Write a 6-line fit note** (in your reply or the brief, not on the canvas) before building:
 
 ```
 Product: Brewline, coffee pre-order for one café        Domain row: coffee roasters (Spark)
@@ -26,6 +26,7 @@ Vocabulary: Plan → menu · Level → roast · Task → order   Heat means: roa
 Real content: 6 drinks with real names, sizes, prices in the café's currency, pickup times
 Reuse: file has Eitri library (bootstrap run); App bottom nav, Card, Stepper, Action bar, Heat scale
 Hero per screen: see the screens table
+Visual kit: icons cup, bean, milk, steam, timer, receipt · motif roast meter · photos on featured card + detail (imagery.md)
 ```
 
 **Content is the product's, never Eitri's.** A gym app says `SETS`, `RPE 8`, `PR 140 KG`; a coffee app
@@ -82,6 +83,18 @@ inputs and dividers. A screen that is only Void with text rows has skipped this 
 | Profile / settings | Avatar + name + plan badge | None or Save | Grouped rows with toggles | Stat tile row or the plan badge |
 
 Target look: `assets/reference/09-flow-mobile-390.png` (real Eitri mobile screens and flow), `05-buttons-cta.png`, `07-annotation-kit.png`. Open them before the visual review and compare against them, not against generic app UIs.
+
+### Imagery recipes (kit from `imagery.md`)
+
+| Screen type | Imagery |
+|---|---|
+| List / menu / catalog | Domain icon leading each row, or a square photo per card; the featured card gets a full photo; the motif (heat meter) on every item |
+| Detail / product | Full-bleed hero photo 390 x 300 with a Void scrim only under text; domain icons in the spec rows |
+| Cart / review | Small square thumbnails or domain icons per line; receipt icon on the total |
+| Form / checkout | Domain icon per option card (pickup, delivery, card); motif line under the step index |
+| Success | Line illustration or the motif at large scale behind the Climate Crisis word, not a photo |
+| Error / empty | One 48-64px domain icon in Ash with one Hot-red detail; never a cartoon |
+| Home / dashboard | Domain icons on stat tiles; one photo only if it is the product |
 
 ## 4. AI slop: banned in every output
 
@@ -171,6 +184,7 @@ hand-built; rebuild it from components.
 | 5 | Visual moment | none | generic decoration | one approved device, on purpose |
 | 6 | Fits the product | Eitri or generic copy | domain words, thin data | real domain content, consistent across screens |
 | 7 | Slop | any item from section 4 | | none |
+| 8 | Imagery | none: text, cards and stock icons only | generic: stock icons or an image that could belong to any product | product-specific: custom domain icons, the project motif, on-brand imagery |
 
 Report the scores in one line per screen when handing off (`B2 · Payment 2 2 2 2 1 2 2`), with what you
 changed for any line that started below 2.
