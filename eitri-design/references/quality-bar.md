@@ -145,6 +145,18 @@ const comp = screens.map(f => [f.name, f.findAll(n => n.type === 'INSTANCE').len
 return { bad: bad.slice(0, 40), total: bad.length, instancesPerScreen: comp };
 ```
 
+To scan one section by id instead of the selection, replace the first line with
+`const sec = await figma.getNodeByIdAsync('<section id>');`.
+
+**Figma build gotchas (found in the 2026-12-11 re-test)**
+- A paint bound to a Theme variable inside an instance override can render with its base color until
+  the file reloads. Give every bound paint the resolved value of the active mode as its base color
+  (resolve the alias chain for the screen's Theme mode) before calling `setBoundVariableForPaint`.
+- Set the screen frame's Theme mode with `setExplicitVariableModeForCollection` (Spark for coffee and food,
+  Ember for fitness, Forge for Eitri) so every instance follows it.
+- Local product components (menu row, choice chip) go on the Eitri DS page: append each new component
+  to a frame on that page before `combineAsVariants`, or Figma refuses to combine them.
+
 A screen with fewer than 3 component instances (besides status bar and home indicator) has been
 hand-built; rebuild it from components.
 
