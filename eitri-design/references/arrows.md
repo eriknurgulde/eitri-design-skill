@@ -30,6 +30,10 @@ If no connector is found, ask the person once; if they'd rather not, use plain v
 - Weight 2, arrowhead only at the end. Leave the connector's own text empty and centre an
   `Arrow label` instance on the midpoint of the longest segment.
 - An arrow never runs across frames. If one would, move the frames first.
+- Plain vectors: build one vector per arrow with `setVectorNetworkAsync` (vertices in order,
+  `strokeCap: 'ARROW_LINES'` on the last vertex only), then set strokes and `dashPattern`.
+  Same-row: right edge → left edge at the frame's vertical centre. Next lane or branch: right
+  edge → middle of the column gap → down → left edge of the target.
 - Layer name `Arrow · <label>`. A clone keeps the source's name, so rename it.
 - Trap: deleting a frame deletes the connectors attached to it. Reattach first
   (`connectorStart`, `connectorEnd`), then delete.
