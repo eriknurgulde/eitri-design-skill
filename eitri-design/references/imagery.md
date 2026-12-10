@@ -66,7 +66,7 @@ not decoration. Build it as a component. Never animate it for its own sake.
 Imagery is of two kinds only. The skill never generates, fetches or fakes photos.
 
 **Image field.** A named, sized slot where a real image goes: a frame `Image field / 1:1` (card media),
-`4:3` (detail hero), with an image fill ready to replace, Graphite 01 background, 1px Iron hairline, 0 or
+`4:3` or `16:10` (detail hero), with an image fill ready to replace, Graphite 01 background, 1px Iron hairline, 0 or
 4px radius, and a mono caption chip in a corner (`PHOTO 1:1`, or the product's own `LOT 14 · ETHIOPIA`).
 Inside the empty field sits the object vector below, so the slot already reads as the product. In code it is
 an `<img>` or `background-image` with the same box. If the target has real images, fill the field with them.

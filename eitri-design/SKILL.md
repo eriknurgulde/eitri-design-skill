@@ -85,7 +85,7 @@ Figma styles `Neutrals/…` and `Heat Palette/…`. In HTML use these hex values
 
 ## Fonts (three, each with one job)
 
-- **Climate Crisis**: big uppercase display words only (`DO IT.`, `YOUR CAREER`, onboarding questions, `PRO` / `PRO+` wordmarks). Never body.
+- **Climate Crisis**: a header face. One per screen at most, on the page's main header word (`DO IT.`, `MENU`, an onboarding question, `PRO` wordmark). Never for numbers, prices, stats, codes, timers, labels, buttons, list titles or body: those are Manrope ExtraBold.
 - **Manrope** (400/500/700/800): everything else. Headings ExtraBold UPPERCASE, titles Bold, body Regular, labels Medium, buttons Bold.
 - **Roboto Mono** (400/500): small uppercase meta labels, tags, counters, section indices (`01 / CONTEXT`).
 
@@ -97,7 +97,7 @@ In code, `font-family` lists name only these three, optionally followed by the g
 2. **Dark only.** Page background is `BG - Void #080808`. Surfaces step up Graphite 00 `#181818` → Graphite 01 `#202020` → Iron `#343434`. No light surfaces.
 3. **Heat is the only accent family.** Accents come from the Heat Palette (Ember → Core Glow). The primary action color is the Theme `primary` role (Forge Orange `#F04A16` in the default Forge mode). No blues, greens or purples; success, warning, error and info use heat colors + an icon + a word (see `tokens.md` › States).
 4. **One continuous brand gradient**, Ember → Core Glow through all nine heat colors. Never split it; draw one shape across many elements.
-5. **Three typefaces, one job each.** Climate Crisis: big uppercase display words only. Manrope: everything else (headings ExtraBold UPPERCASE, titles Bold, body Regular, labels Medium). Roboto Mono: small uppercase meta labels, counters, indices (`01 / CONTEXT`, `LEVEL 3 · HARD`); type them in CAPS.
+5. **Three typefaces, one job each.** Climate Crisis: the page header word only, one per screen; numbers and prices are Manrope ExtraBold. Manrope: everything else (headings ExtraBold UPPERCASE, titles Bold, body Regular, labels Medium). Roboto Mono: small uppercase meta labels, counters, indices (`01 / CONTEXT`, `LEVEL 3 · HARD`); type them in CAPS.
 6. **Square geometry.** 0 radius on cards, buttons, inputs, sheets, tags, badges. Only circles (avatars, dots, step badges, toggle knobs) and system pills (Dynamic Island, home indicator) are round.
 7. **No decoration for its own sake.** Depth from surface steps, 1–2px borders and heat glows. No drop shadows.
 8. **Use tokens, never raw values.** In Figma bind colors to the `Theme` variables (or Eitri color styles), spacing to `space/*` / `Layout` variables, text to named text styles. In code use `tokens.css` variables and start every file with its reset (`color-scheme: dark`; form controls `font: inherit; color: inherit`; `a { color: inherit }`) so browser defaults don't leak black text, white fields or blue links. No new colors, fonts, radii or icons outside the set.
@@ -146,7 +146,7 @@ Documenting a prototype: one **swimlane per journey** (Landing, Auth, Onboarding
 - Rounded corners on anything but circles and system pills; pill buttons; soft cards.
 - Light mode, white or grey page backgrounds, `prefers-color-scheme: light`, solid `#fff` / `#000`.
 - Generic gradients (blue-purple, orange-pink, white-to-grey), segmented heat gradients, non-heat glows, gradient text.
-- Wrong fonts: Inter/Arial/Roboto/system fonts as UI face; Climate Crisis for body; Manrope or mono for big display words; mixed-case or Title Case headings.
+- Wrong fonts: Inter/Arial/Roboto/system fonts as UI face; Climate Crisis for body, numbers, prices, stats or more than one header per screen; Manrope or mono for big display words; mixed-case or Title Case headings.
 - Drop shadows on cards, glassmorphism outside the auth panel, stock or off-set icons, invented hex values.
 - Color as the only state signal; hover-only affordances on touch.
 - **AI slop** (full list in `quality-bar.md`): emoji or pictographs anywhere (UI, data, layer names, notes, FigJam, briefs); `✓ ★ •` as icons; em dashes or exclamation marks in UI copy; hype words (unlock, elevate, seamless); lorem ipsum, "Title", "Item 1", John Doe; the centered-hero-plus-three-cards template; screens of plain text rows; default layer names like `Frame 12`.

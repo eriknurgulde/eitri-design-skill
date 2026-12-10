@@ -44,8 +44,8 @@ cards), say so in one line and follow Eitri.
 
 Every screen has these five, in this order of visual weight:
 
-1. **One hero.** The single thing the eye lands on first, sized to dominate: a Climate Crisis display
-   word, a big number (Stat tile, price, timer), a product card with image, or the heat scale. Never two
+1. **One hero.** The single thing the eye lands on first, sized to dominate: a Climate Crisis header
+   word, a big number in Manrope ExtraBold (Stat tile, price, timer), a product card with image, or the heat scale. Never two
    heroes; never a screen whose biggest thing is a list row.
 2. **One primary action**, Forge Orange (Theme `primary`), in the thumb zone (Action bar or the bottom
    third), 52px on mobile, with ↗ when it moves forward.
@@ -53,7 +53,7 @@ Every screen has these five, in this order of visual weight:
    10-12 inside them. Each block opens with a mono label (`01 / SIZE`, `PICKUP`).
 4. **A visual moment** from the approved devices (pick one, at most two): heat scale with a mono label,
    the continuous brand gradient on a 2-4px line or progress bar, one heat glow behind the hero, a mono
-   section index, an image or image chip, a large Climate Crisis word, a stat tile row.
+   section index, an image or image chip, a large Climate Crisis header word (never two, never numbers), a stat tile row.
 5. **Chrome**: status bar, top app bar or large title, bottom nav or action bar, home indicator.
 
 **Type contrast carries the design.** Use at least three steps of the scale on every screen: one display
@@ -70,7 +70,7 @@ inputs and dividers. A screen that is only Void with text rows has skipped this 
 
 | Screen type | Hero | Primary action | Key content | Visual moment |
 |---|---|---|---|---|
-| Home / dashboard | Greeting in Manrope ExtraBold or a Climate Crisis word (`LIFT.`) | The next thing to do | Stat tile row (2-3 numbers), "Up next" card, short feed | Stat numbers + one gradient progress bar |
+| Home / dashboard | Greeting in Manrope ExtraBold or a Climate Crisis header word (`LIFT.`) | The next thing to do | Stat tile row (2-3 numbers), "Up next" card, short feed | Stat numbers + one gradient progress bar |
 | List / menu / catalog | Large title + filter tabs | Usually none on screen; cart or create in the action bar | Cards with image or icon, name, mono meta (`12 OZ · ROAST 3`), price | Heat scale chips on items, or a featured card on Graphite 01 |
 | Detail / product | Image or big name + price | Add / Start / Book ↗ in the action bar | Option cards or stepper, 2-3 spec rows in mono | Heat scale for the domain level (roast, spice, RPE) |
 | Cart / review | Total in big type | Checkout ↗ | Line items with stepper, fees, pickup or delivery | Mono receipt-style rows with middle dots |
