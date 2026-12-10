@@ -81,7 +81,7 @@ inputs and dividers. A screen that is only Void with text rows has skipped this 
 | Loading | Skeleton of the real layout in Graphite 00 / 01 blocks | None | Same blocks as the loaded screen | Progress bar with gradient for long waits |
 | Profile / settings | Avatar + name + plan badge | None or Save | Grouped rows with toggles | Stat tile row or the plan badge |
 
-Target look: the screenshots in `docs/images/` (repo). Compare against them, not against generic app UIs.
+Target look: `assets/reference/09-flow-mobile-390.png` (real Eitri mobile screens and flow), `05-buttons-cta.png`, `07-annotation-kit.png`. Open them before the visual review and compare against them, not against generic app UIs.
 
 ## 4. AI slop: banned in every output
 
@@ -105,7 +105,7 @@ arrow labels, FigJam boards and briefs.
 - Title Case Headlines. Eitri headings are UPPERCASE; body, buttons and labels are sentence case.
 
 **Layout**
-- The template landing: centered headline + subline + two buttons + three identical icon cards.
+- The template landing: centered headline + subline + two buttons + three identical icon cards. (Eitri's own Landing hero and onboarding intro in `patterns-and-voice.md` are exempt: they have a specific hero device and real copy.)
 - Every card the same weight; no hero; no featured item.
 - Screens made of hand-drawn rows with no components, images, numbers or surfaces.
 - Decorative blobs, random glows on every screen, gradient text, glassmorphism outside auth.
@@ -130,16 +130,17 @@ Build all screens, then check each one. Fix failures before drawing arrows or wr
 const sec = figma.currentPage.selection[0] || figma.currentPage;
 const PICTO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{2713}\u{2714}\u{2605}]/u;
 const bad = [];
+const inInstance = n => { for (let p = n.parent; p; p = p.parent) if (p.type === 'INSTANCE') return true; return false; };
 for (const t of sec.findAllWithCriteria({ types: ['TEXT'] })) {
   const s = t.characters;
   if (PICTO.test(s)) bad.push(['emoji', t.name, s.slice(0, 40)]);
   if (s.includes('—')) bad.push(['em dash', t.name, s.slice(0, 40)]);
   if (s.includes('!')) bad.push(['exclamation', t.name, s.slice(0, 40)]);
   if (/lorem|^title$|^label$|item \d/i.test(s)) bad.push(['placeholder', t.name, s.slice(0, 40)]);
-  if (!t.textStyleId) bad.push(['no text style', t.name, s.slice(0, 40)]);
+  if (!t.textStyleId && !inInstance(t)) bad.push(['no text style', t.name, s.slice(0, 40)]);
 }
-for (const n of sec.findAll(n => /^(Frame|Rectangle|Group|Ellipse|Vector) \d+$/.test(n.name))) bad.push(['default name', n.name, n.parent.name]);
-const screens = sec.findAll(n => n.type === 'FRAME' && / \/ \d{3,4}$/.test(n.name));
+for (const n of sec.findAll(n => /^(Frame|Rectangle|Group|Ellipse|Vector|Text) \d+$/.test(n.name) && !inInstance(n))) bad.push(['default name', n.name, n.parent.name]);
+const screens = sec.findAll(n => n.type === 'FRAME' && / \/ \d{3,4}( \/ \w+)?$/.test(n.name));
 const comp = screens.map(f => [f.name, f.findAll(n => n.type === 'INSTANCE').length]);
 return { bad: bad.slice(0, 40), total: bad.length, instancesPerScreen: comp };
 ```

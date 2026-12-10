@@ -23,7 +23,7 @@ Sizes: M = mobile 390 (design here first), T = tablet 768, D = desktop/laptop. A
 ### Button
 - **Style**: Primary (Theme `primary` fill, `on-primary` label, `on-primary-icon` arrow), Secondary (Ash fill, Iron label), Outline (transparent, 1px Steel border, Silver label), Disabled (Iron fill, Steel label, no states).
 - **Size**: Mobile 44 · Mobile L 52 (main mobile CTA) · Tablet 48 · Tablet L 56 · Desktop 44 · Desktop L 72 (hero CTA). Padding 24 (M) / 28 (T) / 20 (D) / 32 (D L).
-- **State**: Primary `#F04A16 → Hover #FF741C → Pressed #A51D0B` (Forge Red, per the Figma audit); Secondary `Ash → Silver → Steel`; Outline `→ Graphite 01 + Forge Red border → Graphite 00 + Forge Red`.
+- **State**: Primary `#F04A16 → Hover #FF741C → Pressed #D63212` (Theme `primary-pressed`, Forge mode; the original Eitri file uses Forge Red, see below); Secondary `Ash → Silver → Steel`; Outline `→ Graphite 01 + Forge Red border → Graphite 00 + Forge Red`.
 - **Props**: Label, Show icon, Icon (swap; default `arrow-up-right` for forward moves).
 - Full width on mobile, in forms and in the Action bar. One Primary per screen.
 - CSS: `.eitri-btn .eitri-btn--primary|--secondary|--outline`, `--block`, `--lg`, `:disabled`.

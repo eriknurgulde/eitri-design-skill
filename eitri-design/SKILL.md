@@ -123,7 +123,7 @@ Figma has State = Default / Hover / Pressed / Disabled on buttons, plus Chosen o
 | Checkbox / Toggle | Tick or On = False / True, click toggles | n/a | n/a | n/a |
 | Text field, Tag | spec only, not in Figma yet | | | |
 
-Focus ring (proposed): 2px Core Glow outline, 2px offset. Transitions in the prototype: hover Smart animate ease-out 150ms, press 100ms, cards 200ms. Mobile/tablet: pressed is required, hover optional.
+The bootstrap library (`assets/figma`) presses primary to Theme `primary-pressed` (Hot red in Forge mode); the original file's CTA presses to Forge Red. Follow whichever library the target file uses. Focus ring (proposed): 2px Core Glow outline, 2px offset. Transitions in the prototype: hover Smart animate ease-out 150ms, press 100ms, cards 200ms. Mobile/tablet: pressed is required, hover optional.
 
 ## Breakpoint rules
 
