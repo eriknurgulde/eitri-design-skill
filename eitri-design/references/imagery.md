@@ -72,13 +72,12 @@ no text, no logos, no hands or people unless the brief asks; same lighting acros
 one shoot. Prompt pattern: `<subject>, studio product photo, low-key, near-black background, single warm
 orange side light, deep shadows, subtle grain, square crop, no text, no logo`.
 
-**Sources, in this order**
+**Sources, in this order.** This skill does not generate images.
 1. Real assets the target already has (the codebase's images, the brand's photos). Reuse them.
-2. Local FreeVideo `freevideo_generate_image` (free, runs on the GPU, about 85 s each; `aspect` 9:16 or
-   1:1), then `freevideo_look` to review, then import into Figma (`upload_assets` then image fill) or the
-   project's assets folder. Prefer this for drafts and bulk.
-3. Figma `generate_image` (uses **Figma AI credits: tell the user before you spend them**).
-4. Hand-drawn or `generate_vector_illustration` SVG when a photo is wrong (success, empty, onboarding).
+2. Photos the user supplies. Ask once which key screens need one; place them as given.
+3. Hand-drawn SVG line illustrations and the motif (below), for success, empty and onboarding screens.
+4. If there is no photo, build the card media from the motif or a large domain icon on a Graphite surface and
+   label the slot (`PHOTO · 1:1`) in the notes so the user can drop one in. Never fill the slot with a stock look-alike.
 
 Illustration style: line art in Silver and Ash, 1.75 stroke like the icons, square geometry, heat accent
 on one element only, no gradients except the brand gradient, no fills with soft shadows.
@@ -87,8 +86,7 @@ Image treatment in the UI: square corners (0 radius, or the theme's 4px), 1px Ir
 scrim from Void at 0 to 70% only when text sits on it, mono caption chip (`LOT 14 · ETHIOPIA`) in a
 corner. Fill with the image fill mode FILL; never stretch.
 
-**Review each image** at 1x before placing it (`freevideo_look` or a screenshot): right subject, no
-garbled text or extra fingers, lighting matches the set, nothing cut off at the crop. Regenerate, don't excuse.
+**Review each image** at 1x before placing it: right subject, lighting matches the set, nothing cut off at the crop.
 
 ## 4. Bans
 
