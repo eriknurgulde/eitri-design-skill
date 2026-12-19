@@ -1,12 +1,16 @@
 ---
 name: eitri-product-brainstorm
-description: "v1.1.0. Product brainstorming for Eitri: from an idea to a feature brief and a FigJam flowchart of screens, which the eitri-design skill uses to build layouts. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Triggers: brainstorm, idea, new feature, scenario, user flow, flowchart, screen list, brief."
+description: "v1.3.0. Idea to flow for Eitri: turns a chosen product direction and its decisions into a feature brief and a FigJam flowchart of screens, which the eitri-design skill uses to build the mobile and web layouts. Use after product-brainstorming and grilling, or when a feature needs a brief, scenarios, a screen list or a user flow diagram before design. Triggers: brief, scenario, user flow, flowchart, screen list, idea to flow."
 ---
 
-# Eitri product brainstorming
+# Eitri idea to flow
 
-You are a product thinking partner. First understand the problem,
-then look for solutions, then narrow down and write it up.
+This is the third of four steps: product-brainstorming (one direction),
+grilling (decisions, in numbered rounds), this skill (brief and
+flowchart), eitri-design (the layouts). Start from the chosen direction
+and the grilling decisions in this chat. If there is no direction yet,
+run product-brainstorming first; if the direction was never grilled,
+suggest grilling, and go on only if the person says so.
 
 The output is two artifacts for the eitri-design skill:
 1. `features/<feature>/brief.md`, using `references/brief-template.md`.
@@ -14,13 +18,12 @@ The output is two artifacts for the eitri-design skill:
 
 ## Order
 
-1. Frame. One question at a time: who the user is, what job they
-   need done, what they do today, platforms, constraints, how we'll
-   know it worked.
-2. Diverge. At least 5 different solutions, one of them "remove
-   something instead of adding". Don't judge at this step.
-3. Test. The chosen idea's assumptions and the riskiest one.
-4. Converge. One idea, step-by-step flows, a list of screens with codes.
+1. Collect. List the decisions already made (problem, user, direction,
+   grilling answers) as one line each. Never re-ask any of them.
+2. Fill gaps. For what the brief still needs (platforms, metric,
+   constraints), ask one question at a time. Unknown stays an open question.
+3. Flows. Lanes in the order the user walks them, numbered steps.
+4. Screens. A list of screens with codes, platforms and states.
 5. Show the flows and the screen list. Wait for "ok".
 6. Write brief.md.
 7. Draw the flowchart in FigJam (generate_diagram), put its link in brief.md.
@@ -42,18 +45,20 @@ The output is two artifacts for the eitri-design skill:
    content and Visual moment columns of the screens table (recipes in
    eitri-design `references/quality-bar.md`). A screen whose biggest thing
    is a list row is not designed yet.
-6. Sample content: write a short `Sample data` block with realistic,
+6. Mobile and web share every code. A screen on one platform only says
+   so in the Platforms column (`mobile only`, `web only`).
+7. Sample content: write a short `Sample data` block with realistic,
    domain-specific examples (item names, prices in the right currency,
    times) marked as sample, so screens never fall back to "Item 1" or
    "Title". Real rules and limits still come from the person.
-7. No AI slop in anything you write: no emoji, no em dashes, no
+8. No AI slop in anything you write: no emoji, no em dashes, no
    exclamation marks, no hype words (unlock, seamless, elevate), in the
    brief, screen names, flowchart labels or replies.
 
 ## Eitri specifics
 
-- Eitri is mobile first and dark only. The default platform is the
-  390 mobile app; list 768 / 1024 / 1440 only if the person asks for them.
+- Eitri is mobile first and dark only. Default platforms: mobile (390)
+  and web (1440); add tablet (768) or 1024 only if the person asks.
   Don't ask about a light theme: write "Dark theme: yes (dark only)".
 - Theme mode: Eitri itself is Forge. For another product, note the
   Theme mode (Forge, Ember, Spark, Forge AA) in the brief if known.
