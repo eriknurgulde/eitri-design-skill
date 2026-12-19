@@ -52,7 +52,7 @@ Every screen has these five, in this order of visual weight:
 3. **Key content**, grouped into 2-4 clear blocks with section gaps 56-72 (mobile) between groups and
    10-12 inside them. Each block opens with a mono label (`01 / SIZE`, `PICKUP`).
 4. **A visual moment** from the approved devices (pick one, at most two): heat scale with a mono label,
-   the continuous brand gradient on a 2-4px line or progress bar, one heat glow behind the hero, a mono
+   the continuous brand gradient on a 2-4px line or progress bar, a mono
    section index, an image or image chip, a large Climate Crisis header word (never two, never numbers), a stat tile row.
 5. **Chrome**: status bar, top app bar or large title, bottom nav or action bar, home indicator.
 
@@ -76,7 +76,7 @@ inputs and dividers. A screen that is only Void with text rows has skipped this 
 | Cart / review | Total in big type | Checkout ↗ | Line items with stepper, fees, pickup or delivery | Mono receipt-style rows with middle dots |
 | Form / checkout / auth | Title in Manrope ExtraBold, one-line helper | Submit (disabled until valid) | 3-5 fields max per screen, grouped | Mono step index `2 / 3`, or the auth heat glow |
 | Wizard / onboarding step | Climate Crisis question | Continue ↗ (disabled until chosen) | 3-5 Option cards | Progress header with brand gradient |
-| Success | Climate Crisis word (`ORDER IN.`, `SHIPPED.`) centered | The next useful move | 1-2 facts (pickup time, number) in mono | One heat glow behind the word |
+| Success | Climate Crisis word (`ORDER IN.`, `SHIPPED.`) centered | The next useful move | 1-2 facts (pickup time, number) in mono | The order meter or gradient line at its new step; never a glow behind the word |
 | Error | Calm headline naming the problem | Retry or fix | What happened, what to do, in two lines | Hot red icon + word; Ember-tinted panel |
 | Empty | Short headline pointing forward | Create / browse ↗ | One sentence | A large line icon from the set in Ash, or a Climate Crisis word |
 | Loading | Skeleton of the real layout in Graphite 00 / 01 blocks | None | Same blocks as the loaded screen | Progress bar with gradient for long waits |
@@ -121,7 +121,8 @@ arrow labels, FigJam boards and briefs.
 - The template landing: centered headline + subline + two buttons + three identical icon cards. (Eitri's own Landing hero and onboarding intro in `patterns-and-voice.md` are exempt: they have a specific hero device and real copy.)
 - Every card the same weight; no hero; no featured item.
 - Screens made of hand-drawn rows with no components, images, numbers or surfaces.
-- Decorative blobs, random glows on every screen, gradient text, glassmorphism outside auth.
+- Decorative blobs, gradient text, glassmorphism outside auth.
+- Glows, radial blooms or blurred heat behind a header, hero or display word on product screens: they read as a red smear. Heat glow is allowed only as the Eitri sign-in backdrop and as a thin glow along a progress line.
 - Rounded "friendly" corners, pill buttons, drop shadows, purple or blue accents.
 - Icon soup: an icon on every row, label and heading.
 

@@ -7,6 +7,8 @@
 - `eitri-product-brainstorm` is now the idea-to-flow step: it starts from the chosen direction and the grilling decisions, asks only for what is missing, and never re-asks a decision.
 - Brief template: new Decisions section and a Platforms column in the screens table (`mobile, web` by default, or `mobile only` / `web only`).
 - `eitri-design` flow to design: one section per platform in the brief, by default mobile (390) and web (1440) with the same codes, lanes and arrows; the pre-handoff check covers both. The description names "flow to design".
+- State screens (loading, error, empty) have a fixed place in flow sections: the row below their screen, with a STATE tag and a Note.
+- No glow behind headers: removed "one heat glow behind the word" from the success recipe and the visual-moment list; glows behind a header, hero or display word are on the slop list. Heat glow stays only on progress lines and the Eitri sign-in backdrop.
 - `scripts/build.mjs` and `scripts/validate.mjs` follow the new paths.
 
 ## 1.2.0 · 2026-12-10
