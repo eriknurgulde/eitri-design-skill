@@ -52,7 +52,7 @@ Progress header; Climate Crisis question (`WHERE ARE YOU STARTING FROM?`); one-l
 - **Mono section index**: `01 / CONTEXT` in Forge Orange above an uppercase title.
 - **Middle-dot lists**: `CODE · DEBUG · SHIP`, `LEVEL 3 · ADVANCED`, `Est. 3 h · Due Oct 8`.
 - **Typing cursor**: titles ending in `_` that type themselves in.
-- **Heat path / glow**: gradient lines and glows that "heat up" as the user progresses.
+- **Heat path**: gradient lines that "heat up" as the user progresses; a glow, if any, sits on the line itself, never behind a header.
 - **Image chip**: a small dotted/pixel video image inline between headline words.
 - **Skills node graph**: constellation of skills around "Eitri", heat-colored hubs.
 

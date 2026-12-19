@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'eitri-design', 'assets');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'plugins', 'eitri', 'skills', 'eitri-design', 'assets');
 const check = process.argv.includes('--check');
 const stale = [];
 const write = (path, content) => {

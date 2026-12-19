@@ -1,0 +1,9 @@
+{
+  "name": "eitri",
+  "version": "1.3.0",
+  "description": "From idea to layout: product-brainstorming, grilling, eitri-product-brainstorm (brief and FigJam flowchart) and eitri-design (the Eitri design system, mobile and web layouts in Figma).",
+  "author": { "name": "eriknurgulde" },
+  "homepage": "https://github.com/eriknurgulde/eitri-design-skill",
+  "repository": "https://github.com/eriknurgulde/eitri-design-skill",
+  "keywords": ["design-system", "figma", "figjam", "brief", "flowchart", "mobile", "web"]
+}

@@ -13,6 +13,13 @@ FigJam). There are two ways, in order of preference:
 2. **Plain vectors**, as in the original Eitri flow sheets, when no connector is in the file.
    They don't follow frames: redraw them after any layout change.
 
+Mixed is normal: main-path arrows are connector clones (magnets `RIGHT` → `LEFT`), but a
+branch and a return between the same two screens (`Tapped Pay · declined`, `Tapped Try again`)
+are plain vectors in their own column-gap lanes, 100-200 px apart. Figma's elbow router sends
+every connector through the middle of the gap, so two connectors there draw on top of each
+other, and endpoint `position` overrides make it hug the target frame's edge. Keep the source
+connector in the file, named `_source · FigJam arrow (keep)`.
+
 ## One-time setup for option 1 (done by the person)
 
 1. Open the feature's FigJam flowchart and select any arrow.
