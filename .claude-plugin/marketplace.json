@@ -1,0 +1,12 @@
+{
+  "name": "eitri-design-skill",
+  "owner": { "name": "eriknurgulde" },
+  "description": "Eitri: from a product idea to designed mobile and web layouts in Figma.",
+  "plugins": [
+    {
+      "name": "eitri",
+      "source": "./plugins/eitri",
+      "description": "Four skills from idea to layout: product-brainstorming, grilling, eitri-product-brainstorm (brief and FigJam flowchart) and eitri-design (layouts)."
+    }
+  ]
+}
