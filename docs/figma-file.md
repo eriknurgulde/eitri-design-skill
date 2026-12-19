@@ -51,6 +51,6 @@ The same journey for phones, with the same notes and arrows.
 
 ## Using the file with the skill
 
-- Tokens in `eitri-design/assets/tokens.css` and `tokens.json` match the paint styles in the file.
-- `eitri-design/references/flows-and-annotation.md` describes how to document a new flow in the same style.
-- `eitri-design/scripts/verify.cjs` checks generated HTML for token colors, allowed fonts and square corners.
+- Tokens in `plugins/eitri/skills/eitri-design/assets/tokens.css` and `tokens.json` match the paint styles in the file.
+- `plugins/eitri/skills/eitri-design/references/flows-and-annotation.md` describes how to document a new flow in the same style.
+- `plugins/eitri/skills/eitri-design/scripts/verify.cjs` checks generated HTML for token colors, allowed fonts and square corners.

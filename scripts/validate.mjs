@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKILL = join(REPO, 'eitri-design');
+const SKILL = join(REPO, 'plugins', 'eitri', 'skills', 'eitri-design');
 const A = join(SKILL, 'assets');
 const read = p => readFileSync(p, 'utf8');
 let failures = 0, passes = 0;
